@@ -1,0 +1,56 @@
+node_modules/
+DB_Schema.pdf
+DB_Schema.pdf.docx
+Documentation-IE.pdf
+backend/.env
+.env
+# /frontend/assets
+# /frontend/public
+/backend/uploads
+.idea/
+Software.json
+backend/Software.json
+tnm.json
+backend/TestnMeasurement.json
+categories_product_structure.json
+rfnmc.json
+rfnmc copy.json
+backend/RFnMic.json
+backend/scripts/import_rfnmc_to_db.js
+backend/scripts/check_product_features.js
+WebsiteData
+debug_products.json
+pr
+backend/TestnMeasurement_Fixed.json
+verify_db.js
+backend/scripts/upload_tnm.js
+backend/scripts/fix_tnm_images.js
+bug-analysis.md
+CLAUDE.md
+code-audit-log.md
+SEO_INTEGRATION_DOCS.md
+SEO_IMPLEMENTATION_SUMMARY.md
+README_API_INTEGRATION.md
+categories_product_structure.json
+INSTALLATION_GUIDE.md
+CLIENT_SIDE_DOCS.md
+parsed_filter_specs.json
+parse_filter_specs.py
+parsed_filter_overviews.json
+inject_filter_specs.py
+bg_remover_vert
+Appending Product Documents.md
+__pycache__
+CLIENT_SIDE_DOCS.md
+README_API_INTEGRATION.md
+README.md
+SEO_IMPLEMENTATION_SUMMARY.md
+SEO_INTEGRATION_DOCS.md
+INSTALLATION_GUIDE.md
+implementation_plan.md.resolved
+.claude
+backend/scripts/audit_products.js
+backend/scripts/audit_report.json
+backend/scripts/audit_report.md
+backup_unused_assets
+backend/data

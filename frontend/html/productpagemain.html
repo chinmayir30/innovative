@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Main Page</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/page-hero.css">
+    <link rel="stylesheet" href="../css/chatbot.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/productpagestyle.css">
+    <link rel="stylesheet" href="../css/header.css">
+</head>
+
+<body>
+    <div id="header-section"></div>
+    <div id="overlay"></div>
+
+    <!-- WhatsApp Button -->
+    <script src="../js/chatbot.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/header.js"></script>
+    <script>
+        (function loadHeader() {
+            fetch('/html/header.html')
+                .then(res => {
+                    if (!res.ok) throw new Error('Network response was not ok');
+                    return res.text();
+                })
+                .then(data => {
+                    if (data.includes('<!DOCTYPE html>') || data.includes('<html')) {
+                        console.error('Error: Received full HTML page instead of header fragment');
+                        return;
+                    }
+                    document.getElementById('header-section').innerHTML = data;
+                    if (typeof setupHeaderMenu === 'function') setupHeaderMenu();
+                })
+                .catch(err => console.error('Error loading header:', err));
+        })();
+
+        (function setupWhatsApp() {
+            if (!document.getElementById('whatsapp-btn')) {
+                const wa = document.createElement('div');
+                wa.id = 'whatsapp-btn';
+                wa.innerHTML = '<img src="../assets/whatsapp_icon.png" alt="WhatsApp">';
+                wa.title = 'Chat on WhatsApp';
+                wa.onclick = () => window.open('https://wa.me/918123155600', '_blank');
+                document.body.appendChild(wa);
+            }
+        })();
+    </script>
+
+    <!-- Product Details Hero -->
+    <section class="hero page-hero page-hero-layout">
+        <div class="hero-content page-hero__content">
+            <div class="hero-text page-hero__text">
+                <h1 id="product-title"></h1>
+                <h2 id="product-category"></h2>
+            </div>
+            <div class="hero-image-container page-hero__image">
+                <img id="main-product-image" alt="Product Image">
+            </div>
+        </div>
+    </section>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb" id="breadcrumb"></div>
+
+    <!-- Product Layout -->
+    <div class="main-container">
+        <div class="content-wrapper">
+            <div class="main-content">
+                <div class="tab-nav">
+                    <button class="tab-button active" onclick="openTab(event, 'overview')">OVERVIEW</button>
+                    <button class="tab-button" onclick="openTab(event, 'specifications')">SPECIFICATIONS</button>
+                    <button class="tab-button" onclick="openTab(event, 'library')">LIBRARY</button>
+                </div>
+
+                <div id="overview" class="tab-content active">
+                    <div class="tab-content-inner">
+                        <div class="side-nav">
+                            <div class="side-nav-item active" onclick="openSideContent(event, 'description')">
+                                Description</div>
+                            <div class="side-nav-item" onclick="openSideContent(event, 'features')">Features</div>
+                            <div class="side-nav-item" onclick="openSideContent(event, 'applications')">Applications
+                            </div>
+                        </div>
+                        <div class="content-area">
+                            <div id="description" class="side-content active">
+                                <div class="description-box"></div>
+                            </div>
+                            <div id="features" class="side-content" style="display: none;">
+                                <ul class="features-list"></ul>
+                            </div>
+                            <div id="applications" class="side-content" style="display: none;">
+                                <ul class="features-list"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="specifications" class="tab-content"></div>
+
+                <div id="library" class="tab-content">
+                    <div class="tab-content-inner">
+                        <div class="side-nav">
+                            <div class="side-nav-item active" onclick="openSideContent(event, 'datasheet')">Dataset
+                            </div>
+                            <div class="side-nav-item" onclick="openSideContent(event, 'documents')">Documents</div>
+                            <div class="side-nav-item" onclick="openSideContent(event, 'executionFiles')">Resources</div>
+                        </div>
+                        <div class="content-area">
+                            <div id="datasheet" class="side-content active">
+                                <ul class="library-list"></ul>
+                            </div>
+                            <div id="documents" class="side-content" style="display: none;">
+                                <ul class="library-list"></ul>
+                            </div>
+                            <div id="executionFiles" class="side-content" style="display: none;">
+                                <ul class="library-list"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div id="footer-section"></div>
+    <script>
+        (function loadFooter() {
+            const basePath = window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/') + 1);
+            fetch('/html/footer.html')
+                .then(res => {
+                    if (!res.ok) throw new Error('Network response was not ok');
+                    return res.text();
+                })
+                .then(data => {
+                    if (data.includes('<!DOCTYPE html>') || data.includes('<html')) {
+                        console.error('Error: Received full HTML page instead of footer fragment');
+                        return;
+                    }
+                    document.getElementById('footer-section').innerHTML = data;
+                })
+                .catch(err => console.error('Error loading footer:', err));
+        })();
+
+        // Product page functionality
+        (function () {
+            // Helper to resolve image paths
+            const getImagePath = (path) => {
+                if (!path) return '';
+                if (path.startsWith('http')) return path;
+
+                // Remove leading slash if present to avoid double slashes when appending
+                const cleanPath = path.startsWith('/') ? path.substring(1) : path;
+
+                // If it already starts with public/, ensure it has a leading slash
+                if (cleanPath.startsWith('public/')) {
+                    return '/' + cleanPath;
+                }
+
+                // Otherwise prepend /public/
+                return '/public/' + cleanPath;
+            };
+
+            const normalizeText = (value) => String(value ?? '')
+                .replace(/Â®/g, '\u00ae')
+                .replace(/â€¢/g, '-');
+
+            const escapeHtml = (value) => normalizeText(value)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+
+            function renderDatasetPdf(container, path) {
+                const fullPath = getImagePath(path);
+                const name = path.split('/').pop() || 'Dataset';
+                const title = name.replace(/\.pdf$/i, '').replace(/_/g, ' ');
+                const safeTitle = escapeHtml(title);
+                const safeName = escapeHtml(name);
+
+                if (!/\.pdf($|\?)/i.test(path)) {
+                    container.innerHTML = `<li><a href="${fullPath}" target="_blank" rel="noopener noreferrer">${safeName}</a></li>`;
+                    return;
+                }
+
+                const viewerHTML = `
+                    <li class="library-pdf-item">
+                        <div class="library-pdf-header">
+                            <h3>${safeTitle}</h3>
+                            <div class="library-pdf-actions">
+                                <a href="${fullPath}" target="_blank" rel="noopener noreferrer">Open</a>
+                                <a href="${fullPath}" download>Download</a>
+                            </div>
+                        </div>
+                        <div class="library-pdf-loading">Loading PDF...</div>
+                        <iframe class="library-pdf-viewer" src="${fullPath}" title="${safeTitle}" onload="this.previousElementSibling.style.display='none'"></iframe>
+                    </li>
+                `;
+
+                if (/^https?:\/\//i.test(fullPath)) {
+                    container.innerHTML = viewerHTML;
+                    return;
+                }
+
+                container.innerHTML = '<li>Loading dataset...</li>';
+                fetch(fullPath, { method: 'HEAD' })
+                    .then(response => {
+                        if (!response.ok) throw new Error('Dataset file not found');
+                        container.innerHTML = viewerHTML;
+                    })
+                    .catch(() => {
+                        container.innerHTML = `<li>Dataset file is not available. <a href="${fullPath}" target="_blank" rel="noopener noreferrer">Try opening it directly</a>.</li>`;
+                    });
+            }
+
+            // Category mapping function to convert UI category names to human-readable display names
+            function mapCategoryName(uiCategory) {
+                const categoryMap = {
+                    'RFandMicrowave': 'RF & Microwave',
+                    'Rf & Microwave': 'RF & Microwave',
+                    'RF and Microwave': 'RF & Microwave',
+                    'TestAndMeasurement': 'Test & Measurement',
+                    'Test & Measurement': 'Test & Measurement',
+                    'SpecialityChambers': 'Speciality Chambers',
+                    'Speciality Chambers': 'Speciality Chambers',
+                    'SpecialtyMaterialBusinessUnit': 'Specialty Material Business Unit',
+                    'Specialty Material Business Unit': 'Specialty Material Business Unit'
+                };
+
+                // Try exact match first
+                if (categoryMap[uiCategory]) {
+                    return categoryMap[uiCategory];
+                }
+
+                // Try case-insensitive match
+                const lowerCategory = uiCategory.toLowerCase();
+                for (const [key, value] of Object.entries(categoryMap)) {
+                    if (key.toLowerCase() === lowerCategory) {
+                        return value;
+                    }
+                }
+
+                // If no mapping found, return the original category name
+                return uiCategory;
+            }
+
+            // Get URL parameters
+            const urlParams = new URLSearchParams(window.location.search);
+            const category = urlParams.get('category');
+            const subcategory = urlParams.get('subcategory');
+            const productName = urlParams.get('name');
+            const productId = urlParams.get('id');
+
+            // Determine which parameter to use for the product ID
+            const finalProductId = productId || subcategory || productName;
+
+            if (!finalProductId) {
+                console.error('No product ID found in URL parameters');
+                document.getElementById('product-title').textContent = 'Product Not Found';
+                return;
+            }
+
+            // Map the category name to the database category name
+            const mappedCategory = category ? mapCategoryName(category) : null;
+            console.log('Original category:', category);
+            console.log('Mapped category:', mappedCategory);
+
+            // Fetch product data from API
+            async function fetchProductData() {
+                try {
+                    // Show loading state
+                    document.getElementById('product-title').textContent = 'Loading...';
+
+                    // Use the new unified products API endpoint
+                    // The endpoint is: /api/unifiedproducts/product/:productName
+                    if (!finalProductId) {
+                        throw new Error('Product name parameter is required');
+                    }
+
+                    // Decode URL parameters to get the original values
+                    let decodedProductName = decodeURIComponent(finalProductId);
+
+                    console.log('Original Product Name:', finalProductId);
+                    console.log('Processed Product Name:', decodedProductName);
+
+                    const apiUrl = getApiUrl(`${API_CONFIG.ENDPOINTS.UNIFIED_PRODUCTS}/product/${encodeURIComponent(decodedProductName)}`);
+                    console.log('Fetching product from:', apiUrl);
+
+                    const response = await fetch(apiUrl);
+                    console.log('Response status:', response.status);
+
+                    if (!response.ok) {
+                        const errorText = await response.text();
+                        console.error('Response error:', errorText);
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+
+                    const data = await response.json();
+                    console.log('API response:', data);
+
+                    if (data.success && data.data) {
+                        displayProduct(data.data);
+                    } else {
+                        throw new Error('Product not found or invalid response');
+                    }
+                } catch (error) {
+                    console.error('Error fetching product:', error);
+                    document.getElementById('product-title').textContent = 'Product Not Found';
+                    document.getElementById('product-category').textContent = 'Error loading product details';
+
+                    // Show more detailed error information
+                    const errorDiv = document.createElement('div');
+                    errorDiv.style.cssText = 'color: red; padding: 20px; text-align: center;';
+                    errorDiv.innerHTML = `
+                <h3>Error Loading Product</h3>
+                <p>${error.message}</p>
+                <p>Original Category: ${category || 'Not provided'}</p>
+                <p>Product Name: ${finalProductId || 'Not provided'}</p>
+                <p>Processed Product Name: ${decodedProductName || 'Not provided'}</p>
+                <p>API URL: ${apiUrl || 'Not generated'}</p>
+                `;
+                    document.querySelector('.main-content').prepend(errorDiv);
+                }
+            }
+
+            function displayProduct(product) {
+                // Update header
+                document.getElementById('product-title').textContent = normalizeText(product.name);
+                const displayCategory = product.category || mappedCategory || '';
+                const displaySubcategory = product.subcategory || '';
+                document.getElementById('product-category').textContent = displaySubcategory ? `${displayCategory} | ${displaySubcategory}` : displayCategory;
+                document.title = `${product.name} - Innovate Electronics`;
+
+                // Breadcrumb Implementation
+                const breadcrumbContainer = document.getElementById('breadcrumb');
+                if (breadcrumbContainer) {
+                    let breadcrumbHTML = `<a href="/">Home</a> / `;
+
+                    // Category Link
+                    if (displayCategory) {
+                        breadcrumbHTML += `<a href="products.html?category=${encodeURIComponent(displayCategory)}">${displayCategory}</a> / `;
+                    }
+
+                    // Subcategory Link
+                    if (displaySubcategory) {
+                        breadcrumbHTML += `<a href="subcategory.html?category=${encodeURIComponent(displayCategory)}&productName=${encodeURIComponent(displaySubcategory)}">${displaySubcategory}</a> / `;
+                    }
+
+                    // Current Product
+                    breadcrumbHTML += `<span>${product.name}</span>`;
+
+                    breadcrumbContainer.innerHTML = breadcrumbHTML;
+                }
+
+                // Update main image
+                const mainImage = document.getElementById('main-product-image');
+                if (product.imageUrl) {
+                    mainImage.src = getImagePath(product.imageUrl);
+                } else {
+                    mainImage.src = 'public/placeholder-product.png';
+                }
+                // Update Overview
+                // Description
+                const descriptionBox = document.querySelector('.description-box');
+                if (product.overview && product.overview.body && Array.isArray(product.overview.body) && product.overview.body.length > 0) {
+                    descriptionBox.innerHTML = product.overview.body.map(desc => `<p>${normalizeText(desc)}</p>`).join('');
+                } else if (product.overview && product.overview.description) {
+                    descriptionBox.innerHTML = product.overview.description.split('\n').map(desc => desc.trim() ? `<p>${normalizeText(desc)}</p>` : '').join('');
+                } else {
+                    descriptionBox.innerHTML = '<p>No description available.</p>';
+                }
+
+                // Features
+                const featuresList = document.querySelector('#features .features-list');
+                if (product.overview && product.overview.features) {
+                    if (Array.isArray(product.overview.features)) {
+                        featuresList.innerHTML = product.overview.features.map(feature => `<li>${normalizeText(feature)}</li>`).join('');
+                    } else if (typeof product.overview.features === 'string') {
+                        featuresList.innerHTML = product.overview.features.split('\n').filter(f => f.trim()).map(feature => `<li>${normalizeText(feature)}</li>`).join('');
+                    }
+                } else {
+                    featuresList.innerHTML = '<li>No features available.</li>';
+                }
+
+                // Applications
+                const applicationsList = document.querySelector('#applications .features-list');
+                if (product.overview && product.overview.applications && product.overview.applications.length > 0) {
+                    applicationsList.innerHTML = product.overview.applications.map(app => `<li>${app}</li>`).join('');
+                } else {
+                    applicationsList.innerHTML = '<li>No applications available.</li>';
+                }
+
+                // Update Specifications
+                if (product.specifications) {
+                    const specsContent = document.getElementById('specifications');
+                    let specsHTML = '<div class="specifications-content">';
+
+                    // Merged Product & Technical Specifications
+                    const hasElectrical = product.specifications.electrical && product.specifications.electrical.length > 0;
+                    const hasMechanical = product.specifications.mechanical && product.specifications.mechanical.length > 0;
+                    const hasTableSpecs = product.tableSpecs && (
+                        product.tableSpecs.specifications ||
+                        product.tableSpecs.performance ||
+                        product.tableSpecs.outputLevel ||
+                        product.tableSpecs.additionalFeatures
+                    );
+                    const hasDynamicTable = product.specifications.table && product.specifications.table.rows && product.specifications.table.rows.length > 0;
+
+                    if (hasElectrical || hasMechanical || hasTableSpecs || hasDynamicTable) {
+                        specsHTML += '<div class="spec-section"><h3>Product Technical Specification</h3>';
+
+                        // Electrical
+                        if (hasElectrical) {
+                            specsHTML += '<table class="specs-table">';
+                            specsHTML += '<tr><th>Parameter</th><th>Specification</th></tr>';
+                            product.specifications.electrical.forEach(spec => {
+                                if (typeof spec === 'string') {
+                                    const colonIndex = spec.indexOf(':');
+                                    if (colonIndex > 0) {
+                                        specsHTML += `<tr><td>${normalizeText(spec.substring(0, colonIndex).trim())}</td><td>${normalizeText(spec.substring(colonIndex + 1).trim())}</td></tr>`;
+                                    } else {
+                                        specsHTML += `<tr><td>-</td><td>${normalizeText(spec)}</td></tr>`;
+                                    }
+                                } else {
+                                    specsHTML += `<tr><td>${normalizeText(spec.parameter || '-')}</td><td>${normalizeText(spec.specification || '-')}</td></tr>`;
+                                }
+                            });
+                            specsHTML += '</table>';
+                        }
+
+                        // Mechanical
+                        if (hasMechanical) {
+                            specsHTML += '<table class="specs-table">';
+                            specsHTML += '<tr><th>Item</th><th>Description</th></tr>';
+                            product.specifications.mechanical.forEach(spec => {
+                                if (typeof spec === 'string') {
+                                    const colonIndex = spec.indexOf(':');
+                                    if (colonIndex > 0) {
+                                        specsHTML += `<tr><td>${normalizeText(spec.substring(0, colonIndex).trim())}</td><td>${normalizeText(spec.substring(colonIndex + 1).trim())}</td></tr>`;
+                                    } else {
+                                        specsHTML += `<tr><td>-</td><td>${normalizeText(spec)}</td></tr>`;
+                                    }
+                                } else {
+                                    specsHTML += `<tr><td>${normalizeText(spec.item || '-')}</td><td>${normalizeText(spec.body || 'N/A')}</td></tr>`;
+                                }
+                            });
+                            specsHTML += '</table>';
+                        }
+
+                        // Product Specifications (TableSpecs)
+                        if (hasTableSpecs) {
+                            specsHTML += '<table class="specs-table">';
+                            if (product.tableSpecs.specifications) {
+                                specsHTML += `<tr><td><strong>Specifications</strong></td><td>${normalizeText(product.tableSpecs.specifications)}</td></tr>`;
+                            }
+                            if (product.tableSpecs.performance) {
+                                specsHTML += `<tr><td><strong>Performance</strong></td><td>${normalizeText(product.tableSpecs.performance)}</td></tr>`;
+                            }
+                            if (product.tableSpecs.outputLevel) {
+                                specsHTML += `<tr><td><strong>Output Level</strong></td><td>${normalizeText(product.tableSpecs.outputLevel)}</td></tr>`;
+                            }
+                            if (product.tableSpecs.additionalFeatures) {
+                                specsHTML += `<tr><td><strong>Additional Features</strong></td><td>${normalizeText(product.tableSpecs.additionalFeatures)}</td></tr>`;
+                            }
+                            specsHTML += '</table><br>'; // Add break between tables
+                        }
+
+                        // Dynamic Table (Technical Specifications)
+                        if (hasDynamicTable) {
+                            const tableData = product.specifications.table;
+                            specsHTML += '<table class="specs-table">';
+                            // Headers
+                            if (tableData.headers && Array.isArray(tableData.headers)) {
+                                specsHTML += '<tr>';
+                                tableData.headers.forEach(header => {
+                                    specsHTML += `<th>${normalizeText(header)}</th>`;
+                                });
+                                specsHTML += '</tr>';
+                            }
+                            // Rows
+                            tableData.rows.forEach(row => {
+                                specsHTML += '<tr>';
+                                if (tableData.headers && Array.isArray(tableData.headers)) {
+                                    tableData.headers.forEach(header => {
+                                        specsHTML += `<td>${normalizeText(row[header] || '')}</td>`;
+                                    });
+                                } else {
+                                    Object.values(row).forEach(val => {
+                                        specsHTML += `<td>${normalizeText(val)}</td>`;
+                                    });
+                                }
+                                specsHTML += '</tr>';
+                            });
+                            specsHTML += '</table>';
+                        }
+                        specsHTML += '</div>';
+                    }
+
+                    specsHTML += '</div>';
+                    specsContent.innerHTML = specsHTML;
+                }
+
+                // Update Library
+                if (product.library) {
+                    // Datasheet
+                    const datasheetList = document.querySelector('#datasheet .library-list');
+                    if (product.library.datasheet) {
+                        renderDatasetPdf(datasheetList, product.library.datasheet);
+                    } else {
+                        datasheetList.innerHTML = '<li>No dataset available.</li>';
+                    }
+
+                    // Documents - handle both string and object formats
+                    const documentsList = document.querySelector('#documents .library-list');
+                    console.log('Documents list element:', documentsList);
+                    console.log('Product library:', product.library);
+                    console.log('Documents:', product.library.documents);
+                    if (product.library.documents && product.library.documents.length > 0) {
+                        console.log('Rendering documents...');
+                        documentsList.innerHTML = product.library.documents.map(doc => {
+                            // Handle both string and object formats
+                            const path = typeof doc === 'string' ? doc : (doc.path || '');
+                            const name = typeof doc === 'string' ? (path.split('/').pop() || 'Document') : (doc.name || 'Document');
+                            return `<li><a href="${getImagePath(path)}" target="_blank" rel="noopener noreferrer">${name}</a></li>`;
+                        }).join('');
+                    } else {
+                        documentsList.innerHTML = '<li>No documents available.</li>';
+                    }
+
+                    // Execution Files
+                    const executionFilesList = document.querySelector('#executionFiles .library-list');
+                    if (product.library.executionFiles && product.library.executionFiles.length > 0) {
+                        executionFilesList.innerHTML = product.library.executionFiles.map(file => {
+                            // Handle both string and object formats
+                            const path = typeof file === 'string' ? file : (file.path || '');
+                            const name = typeof file === 'string' ? (path.split('/').pop() || 'Execution File') : (file.name || 'Execution File');
+                            return `<li><a href="${getImagePath(path)}" target="_blank" rel="noopener noreferrer">${name}</a></li>`;
+                        }).join('');
+                    } else {
+                        executionFilesList.innerHTML = '<li>No execution files available.</li>';
+                    }
+                }
+
+            }
+
+            // Tab functionality
+            window.openTab = function (evt, tabName) {
+                var i, tabcontent, tablinks;
+
+                // Hide all tab content
+                tabcontent = document.getElementsByClassName("tab-content");
+                for (i = 0; i < tabcontent.length; i++) {
+                    tabcontent[i].style.display = "none";
+                    tabcontent[i].classList.remove("active");
+                }
+
+                // Remove active class from all tab buttons
+                tablinks = document.getElementsByClassName("tab-button");
+                for (i = 0; i < tablinks.length; i++) {
+                    tablinks[i].classList.remove("active");
+                }
+
+                // Show the selected tab content and add active class to the button
+                const selectedTab = document.getElementById(tabName);
+                selectedTab.style.display = "block";
+                selectedTab.classList.add("active");
+                evt.currentTarget.classList.add("active");
+
+                // Automatically select first subsection for Overview and Library
+                if (tabName === 'overview' || tabName === 'library') {
+                    const firstSideNavItem = selectedTab.querySelector('.side-nav-item');
+                    if (firstSideNavItem) {
+                        firstSideNavItem.click();
+                    }
+                }
+            }
+
+            // Side content functionality
+            window.openSideContent = function (evt, contentName) {
+                var i, sidecontent, sidenavitems;
+
+                // Hide all side content
+                sidecontent = document.getElementsByClassName("side-content");
+                for (i = 0; i < sidecontent.length; i++) {
+                    sidecontent[i].style.display = "none";
+                }
+
+                // Remove active class from all side nav items
+                sidenavitems = document.getElementsByClassName("side-nav-item");
+                for (i = 0; i < sidenavitems.length; i++) {
+                    sidenavitems[i].className = sidenavitems[i].className.replace(" active", "");
+                }
+
+                // Show the selected side content and add active class to the nav item
+                document.getElementById(contentName).style.display = "block";
+                evt.currentTarget.className += " active";
+            }
+
+            // Image switcher for gallery
+            window.changeMainImage = function (src) {
+                document.getElementById('main-product-image').src = src;
+                document.querySelectorAll('.gallery-item').forEach(img => img.classList.remove('active'));
+                const target = Array.from(document.querySelectorAll('.gallery-item')).find(img => img.src === src);
+                if (target) target.classList.add('active');
+            }
+
+            // Initialize the page
+            fetchProductData();
+        })();
+    </script>
+</body>
+
+</html>

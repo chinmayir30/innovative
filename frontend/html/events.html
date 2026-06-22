@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events & Webinars | Innovate Electronics</title>
+    <link rel="stylesheet" href="../css/page-hero.css">
+    <link rel="stylesheet" href="../css/events.css">
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/chatbot.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Header Section -->
+    <div id="header-section"></div>
+    <div id="overlay"></div>
+
+    <!-- Hero Section -->
+    <section class="page-hero">
+        <div class="page-hero__content">
+            <div class="page-hero__text">
+                <h1>Events &amp; Webinars</h1>
+                <p>Join us for cutting-edge discussions, hands-on workshops, and expert-led sessions in RF technology and microwave innovations.</p>
+            </div>
+        </div>
+    </section>
+
+    <main class="events-main">
+        <section class="events-hero">
+            <div class="events-hero-left">
+                <h2>Upcoming Events</h2>
+                <div id="events-list" class="events-list"></div>
+            </div>
+            <div class="events-hero-right">
+                <div id="events-featured-container"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Registration Form Popup -->
+    <div id="registration-popup" class="registration-popup">
+        <div class="registration-content">
+            <span class="close-popup">&times;</span>
+            <h2>Event Registration</h2>
+            <form id="event-registration-form">
+                <input type="hidden" id="event_title" name="event_title" />
+                <input type="hidden" id="event_location" name="location" />
+                <div class="form-group">
+                    <label for="full_name">Full Name *</label>
+                    <input type="text" id="full_name" name="full_name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" pattern="[0-9]{10}"
+                        title="Please enter a valid 10-digit phone number" required>
+                </div>
+                <div class="form-group">
+                    <label for="company">Company/Organization</label>
+                    <input type="text" id="company" name="company">
+                </div>
+                <div class="form-group">
+                    <label for="designation">Designation</label>
+                    <input type="text" id="designation" name="designation">
+                </div>
+                <div class="form-group">
+                    <label>Are you interested in: *</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="interests" value="technical"> Technical Information</label>
+                        <label><input type="checkbox" name="interests" value="business"> Business Opportunities</label>
+                        <label><input type="checkbox" name="interests" value="networking"> Networking</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="questions">Questions or Comments</label>
+                    <textarea id="questions" name="questions" rows="3"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="submit-btn">Submit Registration</button>
+                    <button type="button" class="cancel-btn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <div id="footer-section"></div>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/header.js"></script>
+    <script src="../js/chatbot.js"></script>
+    <script>
+        // Load Header and Footer
+        fetch('/html/header.html')
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById('header-section').innerHTML = data;
+                if (typeof setupHeaderMenu === 'function') setupHeaderMenu();
+            })
+            .catch(error => console.error('Error loading header:', error));
+
+        fetch('/html/footer.html')
+            .then(res => res.text())
+            .then(data => document.getElementById('footer-section').innerHTML = data)
+            .catch(error => console.error('Error loading footer:', error));
+
+        // WhatsApp Button
+        (function () {
+            if (!document.getElementById('whatsapp-btn')) {
+                var wa = document.createElement('div');
+                wa.id = 'whatsapp-btn';
+                wa.innerHTML = '<img src="../assets/whatsapp_icon.png" alt="WhatsApp">';
+                wa.title = 'Chat on WhatsApp';
+                wa.onclick = function () {
+                    window.open('https://wa.me/918123155600', '_blank');
+                };
+                document.body.appendChild(wa);
+            }
+        })();
+
+        // Helper to resolve image paths
+        const getImagePath = (path) => {
+            if (!path) return '';
+            if (path.startsWith('http')) return path;
+            if (path.startsWith('/public/') || path.startsWith('public/')) return path.startsWith('/') ? path : '/' + path;
+            return '/public/' + path;
+        };
+
+        // Fetch events from API and render
+        fetch('/api/events')
+            .then(res => res.json())
+            .then(result => {
+                if (!result.success || !result.data) return;
+                const events = result.data;
+                const eventsList = document.getElementById('events-list');
+                const featuredContainer = document.getElementById('events-featured-container');
+
+                events.forEach((event, index) => {
+                    const isActive = index === 0 ? 'active' : '';
+                    const displayStyle = index === 0 ? 'block' : 'none';
+
+                    // List Item
+                    const listItem = document.createElement('div');
+                    listItem.className = `event-btn ${isActive}`;
+                    listItem.dataset.event = event._id;
+                    listItem.innerHTML = `
+                        <div class="event-date">
+                            <span class="day">${new Date(event.date).getDate()}</span>
+                            <span class="month">${new Date(event.date).toLocaleString('default', { month: 'short' })}</span>
+                        </div>
+                        <div class="event-info">
+                            <h3>${event.title}</h3>
+                            <p>${event.time || ''} | ${event.location || 'Online'}</p>
+                        </div>
+                    `;
+                    eventsList.appendChild(listItem);
+
+                    // Featured Content
+                    const eventDiv = document.createElement('div');
+                    eventDiv.className = `events-featured-event ${isActive}`;
+                    eventDiv.dataset.event = event._id;
+                    eventDiv.style.display = displayStyle;
+                    eventDiv.innerHTML = `
+                        <img src="${getImagePath(event.featuredImage)}" alt="${event.title}" class="featured-img">
+                        <div class="featured-content">
+                            <h3 class="featured-title">${event.title}</h3>
+                            <div class="event-meta">
+                                <span><i class="far fa-calendar"></i> ${new Date(event.date).toLocaleDateString()}</span>
+                                <span><i class="far fa-clock"></i> ${event.time || ''}</span>
+                                <span class="event-location"><a href="${event.location && event.location.startsWith('http') ? event.location : '#'}" target="_blank"><i class="fas fa-map-marker-alt"></i> ${event.location || 'Online'}</a></span>
+                            </div>
+                            <p class="featured-body">${event.body}</p>
+                            <button class="register-btn">Register Now</button>
+                        </div>
+                    `;
+                    featuredContainer.appendChild(eventDiv);
+                });
+
+                // Event switching functionality
+                const eventBtns = eventsList.querySelectorAll('.event-btn');
+                const featuredEvents = featuredContainer.querySelectorAll('.events-featured-event');
+
+                function activateEvent(btn) {
+                    eventBtns.forEach(b => b.classList.remove('active'));
+                    featuredEvents.forEach(event => {
+                        event.classList.remove('active');
+                        event.style.display = 'none';
+                    });
+
+                    btn.classList.add('active');
+                    const eventId = btn.dataset.event; // This is the _id
+                    const targetEvent = featuredContainer.querySelector(`.events-featured-event[data-event="${eventId}"]`);
+                    if (targetEvent) {
+                        targetEvent.style.display = 'block';
+                        targetEvent.classList.add('active');
+                        targetEvent.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+
+                eventBtns.forEach(btn => {
+                    btn.addEventListener('click', () => activateEvent(btn));
+                });
+
+                // Check for URL parameter ?id=...
+                const urlParams = new URLSearchParams(window.location.search);
+                const initialId = urlParams.get('id');
+                if (initialId) {
+                    const targetBtn = eventsList.querySelector(`.event-btn[data-event="${initialId}"]`);
+                    if (targetBtn) activateEvent(targetBtn);
+                }
+
+                // Register button logic
+                const registerBtns = featuredContainer.querySelectorAll('.register-btn');
+                const registrationPopup = document.getElementById('registration-popup');
+                const closePopup = document.querySelector('.close-popup');
+                const registrationForm = document.getElementById('event-registration-form');
+                const cancelBtn = document.querySelector('.cancel-btn');
+
+                registerBtns.forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const eventCard = btn.closest('.events-featured-event');
+                        const currentEventTitle = eventCard.querySelector('.featured-title').textContent;
+
+                        document.querySelector('.registration-content h2').textContent = `Register for ${currentEventTitle}`;
+                        document.getElementById('event_title').value = currentEventTitle;
+
+                        // Capture and set location
+                        const locationLink = eventCard.querySelector('.event-location a');
+                        const currentEventLocation = locationLink ? locationLink.href : 'N/A';
+                        document.getElementById('event_location').value = currentEventLocation;
+
+                        registrationPopup.style.display = 'flex';
+                        document.body.style.overflow = 'hidden';
+                    });
+                });
+
+                // Close popup functions
+                function closeRegistrationPopup() {
+                    registrationPopup.style.display = 'none';
+                    document.body.style.overflow = '';
+                    registrationForm.reset();
+                }
+
+                closePopup.addEventListener('click', closeRegistrationPopup);
+                cancelBtn.addEventListener('click', closeRegistrationPopup);
+                registrationPopup.addEventListener('click', (e) => {
+                    if (e.target === registrationPopup) {
+                        closeRegistrationPopup();
+                    }
+                });
+
+                // Form submission
+                registrationForm.addEventListener('submit', async function (e) {
+                    e.preventDefault();
+                    // Validate checkbox group
+                    const checkboxes = registrationForm.querySelectorAll('input[name="interests"]');
+                    let checked = false;
+                    checkboxes.forEach(box => { if (box.checked) checked = true; });
+
+                    if (!checked) {
+                        alert('Please select at least one area of interest.');
+                        return;
+                    }
+
+                    // Gather form data
+                    const formData = {
+                        event_title: registrationForm.event_title.value,
+                        location: registrationForm.event_location.value,
+                        full_name: registrationForm.full_name.value,
+                        email: registrationForm.email.value,
+                        phone: registrationForm.phone.value,
+                        company: registrationForm.company.value,
+                        designation: registrationForm.designation.value,
+                        interests: Array.from(checkboxes).filter(cb => cb.checked).map(cb => cb.value),
+                        questions: registrationForm.questions.value
+                    };
+
+                    try {
+                        const res = await fetch('/api/events/register', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(formData)
+                        });
+                        const data = await res.json();
+                        alert(data.message);
+                        if (data.success) {
+                            closeRegistrationPopup();
+                        }
+                    } catch (err) {
+                        console.error(err);
+                        alert('There was an error submitting your registration.');
+                    }
+                });
+            })
+            .catch(error => console.error('Error loading events:', error));
+    </script>
+</body>
+
+</html>

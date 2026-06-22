@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blogs & Newsletters | Innovate Electronics</title>
+    <!-- Styles -->
+    <link rel="stylesheet" href="../css/global-font.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/page-hero.css">
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/blogs.css">
+    <link rel="stylesheet" href="../css/chatbot.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div id="header-section"></div>
+    <div id="overlay"></div>
+
+    <section class="page-hero">
+        <div class="page-hero__content">
+            <div class="page-hero__text">
+                <h1>Blogs &amp; Newsletters</h1>
+                <p>Stay updated with the latest trends, insights, and innovations in RF, Microwave, and Communication Technologies. Explore expert articles, industry news, and technical guides curated by our team.</p>
+            </div>
+        </div>
+    </section>
+
+    <main class="blogs-main">
+        <section class="blogs-hero">
+            <div class="blogs-hero-left">
+                <h2>Blogs & Newsletters</h2>
+                <div id="blogs-list" class="blogs-article-list"></div>
+            </div>
+            <div class="blogs-hero-right">
+                <div id="blogs-featured-container"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Include Footer -->
+    <footer id="footer-section"></footer>
+
+    <!-- Scripts -->
+    <script src="../js/header.js"></script>
+    <script src="../js/chatbot.js"></script>
+    <script src="../js/config.js"></script>
+    <script>
+        fetch('/html/header.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('header-section').innerHTML = data;
+                if (typeof setupHeaderMenu === 'function') setupHeaderMenu();
+            })
+            .catch(error => console.error('Error loading header:', error));
+
+        // Load the footer component
+        fetch('/html/footer.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('footer-section').innerHTML = data;
+            })
+            .catch(error => console.error('Error loading footer:', error));
+
+        // WhatsApp Button
+        (function () {
+            if (!document.getElementById('whatsapp-btn')) {
+                var wa = document.createElement('div');
+                wa.id = 'whatsapp-btn';
+                wa.innerHTML = '<img src="../assets/whatsapp_icon.png" alt="WhatsApp">';
+                wa.title = 'Chat on WhatsApp';
+                wa.onclick = function () {
+                    window.open('https://wa.me/918123155600', '_blank');
+                };
+                document.body.appendChild(wa);
+            }
+        })();
+
+        // Helper to resolve image paths
+        const getImagePath = (path) => {
+            if (!path) return '';
+            if (path.startsWith('http')) return path;
+            const cleanPath = path.startsWith('/') ? path.substring(1) : path;
+            if (cleanPath.startsWith('public/')) {
+                return '/' + cleanPath;
+            }
+            return '/public/' + cleanPath;
+        };
+
+        // Fetch blogs from API and render
+        fetch(getApiUrl('api/blogs'))
+            .then(res => res.json())
+            .then(result => {
+                if (!result.success) return;
+                const blogs = (result.data || []).filter(b => b.status !== 'archived');
+                const blogsList = document.getElementById('blogs-list');
+                const featuredContainer = document.getElementById('blogs-featured-container');
+                blogsList.innerHTML = '';
+                featuredContainer.innerHTML = '';
+                blogs.forEach((blog, idx) => {
+                    // Sidebar button
+                    const btn = document.createElement('button');
+                    btn.className = 'blog-article-btn' + (idx === 0 ? ' active' : '');
+                    btn.dataset.article = idx + 1;
+                    btn.innerHTML = `<span class="icon"><i class="fas fa-newspaper"></i></span><span class="article-title">${blog.title}</span>`;
+                    blogsList.appendChild(btn);
+                    // Featured article
+                    const articleDiv = document.createElement('div');
+                    articleDiv.className = 'blogs-featured-article' + (idx === 0 ? ' active' : '');
+                    articleDiv.dataset.article = idx + 1;
+                    articleDiv.style.display = idx === 0 ? 'block' : 'none';
+                    const readableDate = blog.date ? new Date(blog.date).toISOString().split('T')[0] : '';
+
+                    const imageHtml = blog.featuredImage ? `<img src="${getImagePath(blog.featuredImage)}" alt="${blog.title}" style="max-width: 100%; height: auto;">` : '';
+
+                    articleDiv.innerHTML = `
+                        <div class="featured-img">${imageHtml}</div>
+                        <div class="featured-article-content">
+                            <p class="featured-date">Date: ${readableDate}</p>
+                            <h2 class="featured-title">${blog.title}</h2>
+                            <p class="featured-body">${blog.body}</p>
+                        </div>
+                    `;
+                    featuredContainer.appendChild(articleDiv);
+                });
+                // Article switching functionality
+                const articleBtns = blogsList.querySelectorAll('.blog-article-btn');
+                const articles = featuredContainer.querySelectorAll('.blogs-featured-article');
+
+                function activateArticle(btn) {
+                    articleBtns.forEach(b => b.classList.remove('active'));
+                    articles.forEach(article => {
+                        article.classList.remove('active');
+                        article.style.display = 'none';
+                    });
+                    btn.classList.add('active');
+                    const articleId = btn.dataset.article;
+                    const targetArticle = featuredContainer.querySelector(`.blogs-featured-article[data-article="${articleId}"]`);
+                    if (targetArticle) {
+                        targetArticle.style.display = 'block';
+                        targetArticle.classList.add('active');
+                        targetArticle.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+
+                articleBtns.forEach(btn => {
+                    btn.addEventListener('click', () => activateArticle(btn));
+                });
+
+                // Check for URL parameter ?id=...
+                const urlParams = new URLSearchParams(window.location.search);
+                const initialId = urlParams.get('id');
+                if (initialId) {
+                    // Find the article with this ID
+                    const targetBlogIdx = blogs.findIndex(b => b._id === initialId);
+                    if (targetBlogIdx !== -1) {
+                        // +1 because buttons are 1-indexed in data-article
+                        const targetBtn = blogsList.querySelector(`.blog-article-btn[data-article="${targetBlogIdx + 1}"]`);
+                        if (targetBtn) activateArticle(targetBtn);
+                    }
+                }
+            });
+    </script>
+</body>
+
+</html>

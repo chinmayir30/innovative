@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Innovate Electronics</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/page-hero.css">
+    <link rel="stylesheet" href="../css/productstyle.css">
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/chatbot.css">
+</head>
+
+<body>
+    <div id="header-section"></div>
+    <div id="overlay"></div>
+    <script src="../js/header.js"></script>
+    <script src="../js/chatbot.js"></script>
+    <script src="../js/config.js"></script>
+    <script>
+        // WhatsApp Button (left corner, all pages)
+        (function () {
+            if (!document.getElementById('whatsapp-btn')) {
+                var wa = document.createElement('div');
+                wa.id = 'whatsapp-btn';
+                wa.innerHTML = '<img src="../assets/whatsapp_icon.png" alt="WhatsApp">';
+                wa.title = 'Chat on WhatsApp';
+                wa.onclick = function () {
+                    window.open('https://wa.me/918123155600', '_blank');
+                };
+                document.body.appendChild(wa);
+            }
+        })();
+    </script>
+    <script>
+        // Load the header component dynamically
+        fetch('/html/header.html')
+            .then(response => {
+                if (!response.ok) throw new Error('Network response was not ok');
+                return response.text();
+            })
+            .then(data => {
+                if (data.includes('<!DOCTYPE html>') || data.includes('<html')) {
+                    console.error('Error: Received full HTML page instead of header fragment');
+                    return;
+                }
+                document.getElementById('header-section').innerHTML = data;
+                if (typeof setupHeaderMenu === 'function') setupHeaderMenu();
+            })
+            .catch(err => console.error('Error loading header:', err));
+    </script>
+
+    <!-- Hero Section -->
+    <section class="hero page-hero page-hero-layout">
+        <div class="hero-content page-hero__content">
+            <div class="hero-text page-hero__text">
+                <h1 id="category-title">RF &amp; Microwave</h1>
+                <p id="category-description">Provides high-performance RF and microwave components and integrated solutions for radar, communication, and electronic warfare systems. Supports design, selection, and deployment of mission-critical subsystems, ensuring reliability and performance in demanding defense and aerospace applications.</p>
+            </div>
+            <div class="hero-image-container page-hero__image">
+                <img id="category-image" src="../assets/image35.png" alt="RF and Microwave">
+            </div>
+        </div>
+    </section>
+
+    <section class="company-description">
+    </section>
+
+    <section class="product-categories">
+        <div class="category-header">
+            <div class="category-tabs">
+                <!-- Category tabs will be dynamically populated by category-tabs.js -->
+            </div>
+            <div class="product-navigation">
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" placeholder="Search products..." id="searchInput">
+                    </div>
+                    <img src="../assets/search_icon.png" alt="Search" class="search-icon" id="searchIcon">
+                </div>
+            </div>
+        </div>
+
+        <div class="products-grid">
+            <!-- Products will be dynamically populated by category-tabs.js -->
+        </div>
+    </section>
+
+    <script src="../js/category-tabs.js"></script>
+    <script>
+        // Listen for category change events and update hero section
+        document.addEventListener('categoryChanged', function (e) {
+            const { name, image, description } = e.detail;
+            document.getElementById('category-title').textContent = name;
+            
+            const descEl = document.getElementById('category-description');
+            if (description && description.trim() !== '') {
+                descEl.textContent = description;
+                descEl.style.display = 'block';
+            } else {
+                descEl.textContent = '';
+                descEl.style.display = 'none';
+            }
+            document.querySelector('.hero-text')?.classList.toggle('has-description', !!(description && description.trim()));
+
+            if (image) {
+                document.getElementById('category-image').src = image;
+            }
+        });
+    </script>
+
+    <div id="footer-section"></div>
+
+    <script>
+        // Load the footer component dynamically with correct path
+        (function () {
+            fetch('/html/footer.html')
+                .then(response => {
+                    if (!response.ok) throw new Error('Network response was not ok');
+                    return response.text();
+                })
+                .then(data => {
+                    if (data.includes('<!DOCTYPE html>') || data.includes('<html')) {
+                        console.error('Error: Received full HTML page instead of footer fragment');
+                        return;
+                    }
+                    document.getElementById('footer-section').innerHTML = data;
+                })
+                .catch(err => console.error('Error loading footer:', err));
+        })();
+    </script>
+</body>
+
+</html>

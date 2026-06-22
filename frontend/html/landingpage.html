@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Innovate Electronics</title>
+    <link rel="stylesheet" href="../css/global-font.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/chatbot.css">
+    <link rel="stylesheet" href="../css/headerIndex.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/events.css">
+</head>
+
+<body>
+
+    <div id="header-section"></div>
+    <div id="overlay"></div>
+    <script src="../js/header.js"></script>
+    <script src="../js/chatbot.js"></script>
+    <script src="../js/config.js"></script>
+    <script>
+        // WhatsApp Button (left corner, all pages)
+        (function () {
+            if (!document.getElementById('whatsapp-btn')) {
+                var wa = document.createElement('div');
+                wa.id = 'whatsapp-btn';
+                wa.innerHTML = '<img src="../assets/whatsapp_icon.png" alt="WhatsApp">';
+                wa.title = 'Chat on WhatsApp';
+                wa.onclick = function () {
+                    window.open('https://wa.me/918123155600', '_blank');
+                };
+                document.body.appendChild(wa);
+            }
+        })();
+    </script>
+    <script>
+        // Load the header component dynamically
+        fetch('/html/header.html')
+            .then(response => {
+                if (!response.ok) throw new Error('Network response was not ok');
+                return response.text();
+            })
+            .then(data => {
+                if (data.includes('<!DOCTYPE html>') || data.includes('<html')) {
+                    console.error('Error: Received full HTML page instead of header fragment');
+                    return;
+                }
+                document.getElementById('header-section').innerHTML = data;
+                // Now header is loaded, setup menu
+                if (typeof setupHeaderMenu === 'function') setupHeaderMenu();
+            })
+            .catch(err => console.error('Error loading header:', err));
+    </script>
+
+    <div class="video-container">
+        <video id="landing-video" autoplay loop muted playsinline>
+            <source src="../assets/landingpage.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <button id="audio-control" class="audio-control-btn" aria-label="Unmute">
+            <svg id="mute-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="24px"
+                height="24px">
+                <path
+                    d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73 4.27 3zM12 4L9.91 6.09 12 8.18V4z" />
+            </svg>
+            <svg id="unmute-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="24px"
+                height="24px" style="display: none;">
+                <path
+                    d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
+            </svg>
+        </button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const video = document.getElementById('landing-video');
+            const audioBtn = document.getElementById('audio-control');
+            const muteIcon = document.getElementById('mute-icon');
+            const unmuteIcon = document.getElementById('unmute-icon');
+
+            if (video && audioBtn) {
+                audioBtn.addEventListener('click', () => {
+                    if (video.muted) {
+                        video.muted = false;
+                        muteIcon.style.display = 'none';
+                        unmuteIcon.style.display = 'block';
+                        audioBtn.setAttribute('aria-label', 'Mute');
+                    } else {
+                        video.muted = true;
+                        muteIcon.style.display = 'block';
+                        unmuteIcon.style.display = 'none';
+                        audioBtn.setAttribute('aria-label', 'Unmute');
+                    }
+                });
+            }
+        });
+    </script>
+
+    <section class="homepage-hero">
+        <div class="hero-grid">
+            <div class="hero-copy">
+                <p class="hero-label">WHAT WE DO</p>
+                <h1 class="hero-title">
+                    <span>We Empowering</span><br>
+                    <span>the Nation</span><br>
+                    <span>Through World-</span><br>
+                    <span>Class Global</span><br>
+                    <span>Partnerships</span>
+                </h1>
+                <div class="hero-underline"></div>
+            </div>
+            <div class="hero-description">
+                <p>Innovate Electronics is a leading solutions provider in RF & Microwave, EMI/EMC, Test & Measurement, Simulation Software, and Specialty Materials for mission-critical applications.</p>
+                <p>Established in 2007, with offices in Bangalore, Hyderabad, and Trivandrum, we support Defense, Aerospace, Space, Automotive (EV), and R&D sectors with global technologies and local expertise.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-title section-title--feature">
+        <p class="section-eyebrow">PRODUCTS</p>
+        <h2>Business Units Portfolio</h2>
+        <div class="section-title-underline"></div>
+    </div>
+
+    <section class="product-categories">
+        <div class="categories-wrapper">
+            <div class="carousel-loading-wrapper" style="width: 100%;">
+                <div class="loading-spinner" style="text-align: center; padding: 40px; display: none;">
+                    <div
+                        style="border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 0 auto;">
+                    </div>
+                    <p style="margin-top: 20px; color: #666;">Loading products...</p>
+                </div>
+                <div class="error-message" style="display: none; text-align: center; padding: 40px; color: #e74c3c;"></div>
+            </div>
+            <div class="categories-carousel-container" style="display: none;">
+                <button class="carousel-arrow left categories-arrow" aria-label="Previous">&#10094;</button>
+                <div class="carousel-track categories-carousel-track"></div>
+                <button class="carousel-arrow right categories-arrow" aria-label="Next">&#10095;</button>
+            </div>
+        </div>
+    </section>
+    <style>
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+    <script>
+        // Helper to resolve image paths
+        const getImagePath = (path) => {
+            if (!path) return '';
+            if (path.startsWith('http')) return path;
+            if (path.startsWith('/public/') || path.startsWith('public/')) return path.startsWith('/') ? path : '/' + path;
+            return '/public/' + path;
+        };
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const categoriesSection = document.querySelector('.product-categories');
+            const categoriesTrack = categoriesSection.querySelector('.categories-carousel-track');
+            const categoriesCarouselContainer = categoriesSection.querySelector('.categories-carousel-container');
+            const loadingSpinner = categoriesSection.querySelector('.loading-spinner');
+            const errorMessage = categoriesSection.querySelector('.error-message');
+
+            // Show loading spinner
+            loadingSpinner.style.display = 'block';
+            categoriesCarouselContainer.style.display = 'none';
+
+            // Fetch all categories from API
+            fetch(getApiUrl(API_CONFIG.ENDPOINTS.UNIFIED_PRODUCTS))
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    // Hide loading spinner
+                    loadingSpinner.style.display = 'none';
+                    if (!data.success) {
+                        throw new Error(data.message || 'Failed to fetch categories data');
+                    }
+                    if (!data.data || Object.keys(data.data).length === 0) {
+                        categoriesSection.innerHTML = '<div style="text-align: center; padding: 40px; color: #666;">No categories available at the moment.</div>';
+                        return;
+                    }
+                    renderCategories(data.data, categoriesTrack, categoriesCarouselContainer);
+                })
+                .catch(error => {
+                    console.error('Error fetching categories:', error);
+                    // Hide loading spinner and show error message
+                    loadingSpinner.style.display = 'none';
+                    categoriesCarouselContainer.style.display = 'none';
+                    errorMessage.style.display = 'block';
+                    errorMessage.innerHTML = `
+                        <h3>Unable to load categories</h3>
+                        <p>${error.message}</p>
+                        <button onclick="location.reload()" style="margin-top: 15px; padding: 10px 20px; background: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer;">Try Again</button>
+                    `;
+                });
+
+            const categoryDescriptions = {
+                'RF and Microwave': 'High-performance RF and microwave solutions for defense and aerospace systems.',
+                'RF & Microwave': 'High-performance RF and microwave solutions for defense and aerospace systems.',
+                'Specialty Material Business Unit': 'Provides advanced composite materials, high-performance foam cores, carbon fiber solutions, prepregs, and thermal/acoustic insulation for aerospace, defense, and industrial applications.',
+                'Test and Measurement': 'Provides advanced EMI/EMC testing, environmental validation, sensing & control, and robotics solutions for defense, EV, aerospace, and electronics applications.',
+                'Test & Measurement': 'Provides advanced EMI/EMC testing, environmental validation, sensing & control, and robotics solutions for defense, EV, aerospace, and electronics applications.',
+                'Software': 'Provides advanced simulation software, real-time simulation platforms, and HIL systems for design, validation, and optimization of complex electronic and embedded systems.'
+            };
+
+            // Function to render categories and their items
+            function renderCategories(categoriesData, categoriesTrack, categoriesCarouselContainer) {
+                categoriesTrack.innerHTML = '';
+                categoriesCarouselContainer.style.display = 'block';
+                // categoriesData is an object: { key: { title, headerImage, items } }
+                const desiredOrder = ["RF and Microwave", "RF & Microwave", "Specialty Material Business Unit", "Test and Measurement", "Software"];
+                let categoriesArray = Object.values(categoriesData);
+                categoriesArray.sort((a, b) => {
+                    const indexA = desiredOrder.indexOf(a.title);
+                    const indexB = desiredOrder.indexOf(b.title);
+                    if (indexA !== -1 && indexB !== -1) return indexA - indexB;
+                    if (indexA !== -1) return -1;
+                    if (indexB !== -1) return 1;
+                    return 0;
+                });
+
+                categoriesArray.forEach(category => {
+                    const categoryElement = document.createElement('div');
+                    categoryElement.classList.add('category');
+                    const categoryDescription = categoryDescriptions[category.title] || '';
+
+                    // Prepare items array and inject Robotics & Humanoids card for Test & Measurement
+                    let items = (category.items || []).slice();
+                    const isTestAndMeasurement =
+                        category.title === 'Test and Measurement' ||
+                        category.title === 'Test & Measurement';
+
+                    const hasRoboticsHumanoids = items.some(item => {
+                        const normalizedName = normalizeText(item.name);
+                        return normalizedName === 'Robotics & Humanoids' || normalizedName === 'Robotics & Humanoid';
+                    });
+
+                    if (isTestAndMeasurement && !hasRoboticsHumanoids) {
+                        items.push({
+                            name: 'Robotics & Humanoids',
+                            image: 'tnm_assets/EMI_EMC_Solutions/Robotics_&_humanoid.jpg'
+                        });
+                    }
+
+                    // Add header image and title
+                    categoryElement.innerHTML = `
+                        <a href="products.html?category=${encodeURIComponent(category.title)}" class="category-header-image" style="cursor: pointer; display: block; text-decoration: none; color: inherit;">
+                            <img src="${category.headerImage ? getImagePath(category.headerImage) : '/assets/image35.png'}" alt="${normalizeText(category.title).toUpperCase()}" onerror="this.src='/assets/image35.png'">
+                        </a>
+                        <h3><a href="products.html?category=${encodeURIComponent(category.title)}" style="text-decoration: none; color: inherit;">${normalizeText(category.title).toUpperCase()}</a></h3>
+                        ${categoryDescription ? `<p class="category-description">${categoryDescription}</p>` : ''}
+                        <div class="slider-container">
+                            <div class="category-images"></div>
+                        </div>
+                        <a href="products.html?category=${encodeURIComponent(category.title)}" class="see-more">See More <span aria-hidden="true">&rarr;</span></a>
+                    `;
+
+                    // Get the container for category items
+                    const categoryImagesContainer = categoryElement.querySelector('.category-images');
+
+                    // Add only first 4 items to the category (after any injections)
+                    items.slice(0, 4).forEach(item => {
+                        const itemElement = document.createElement('a');
+                        itemElement.href = `subcategory.html?category=${encodeURIComponent(category.title)}&productName=${encodeURIComponent(item.name)}`;
+                        itemElement.classList.add('img-container');
+                        itemElement.innerHTML = `
+                            <img src="${item.image ? getImagePath(item.image) : '/assets/image35.png'}" alt="${normalizeText(item.name)}" onerror="this.src='/assets/image35.png'">
+                            <p>${normalizeText(item.name)}</p>
+                        `;
+                        itemElement.addEventListener('click', function (e) {
+                            // Save selected item info to sessionStorage for product page
+                            sessionStorage.setItem('selectedProduct', JSON.stringify({
+                                category: category.title,
+                                name: item.name,
+                                image: item.image,
+                                id: item._id,
+                                key: item.name ? item.name.toLowerCase().replace(/\s+/g, '_') : ''
+                            }));
+                        });
+                        categoryImagesContainer.appendChild(itemElement);
+                    });
+
+                    // Append the category to the carousel track
+                    categoryElement.classList.add('category-carousel-item');
+                    categoriesTrack.appendChild(categoryElement);
+                });
+            }
+        });
+    </script>
+
+    <section id="latest-articles" class="latest-articles">
+        <div class="section-title section-title--feature">
+            <p class="section-eyebrow">INSIGHTS</p>
+            <h2>Latest Blogs</h2>
+            <div class="section-title-underline"></div>
+        </div>
+        <div class="blogs-carousel-container">
+            <button class="carousel-arrow left" aria-label="Previous">&#10094;</button>
+            <div class="carousel-track">
+                <!-- Blogs will be injected here by JS -->
+            </div>
+            <button class="carousel-arrow right" aria-label="Next">&#10095;</button>
+        </div>
+        <div class="view-all-blogs">
+            <a href="/html/blogs.html" class="view-all-btn">View All Blogs</a>
+        </div>
+    </section>
+
+    <section id="events" class="events">
+        <div class="section-title section-title--feature">
+            <p class="section-eyebrow">MARK YOUR CALENDAR</p>
+            <h2>Latest Events & Webinars</h2>
+            <div class="section-title-underline"></div>
+        </div>
+        <div class="carousel-container events-carousel-container">
+            <button class="carousel-arrow left events-arrow" aria-label="Previous">&#10094;</button>
+            <div class="carousel-track events-carousel-track">
+                <!-- Events will be injected here by JS -->
+            </div>
+            <button class="carousel-arrow right events-arrow" aria-label="Next">&#10095;</button>
+        </div>
+        <div class="view-all-events">
+            <a href="/html/events.html" class="view-all-btn">View All Events</a>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="section-title section-title--feature testimonial-heading">
+            <p class="section-eyebrow">TRUSTED BY INDUSTRY LEADERS</p>
+            <h2>What Our Customers Say</h2>
+            <div class="section-title-underline"></div>
+        </div>
+        <div class="testimonials-grid">
+            <!-- Testimonials will be injected here by JS -->
+        </div>
+    </section>
+
+    <div id="footer-section"></div>
+
+    <!-- Chatbot widget script included above -->
+
+    <script>
+        fetch('/html/footer.html')
+            .then(response => {
+                if (!response.ok) throw new Error('Network response was not ok');
+                return response.text();
+            })
+            .then(data => {
+                if (data.includes('<!DOCTYPE html>') || data.includes('<html')) {
+                    console.error('Error: Received full HTML page instead of footer fragment');
+                    return;
+                }
+                document.getElementById('footer-section').innerHTML = data;
+                const script = document.createElement('script');
+                script.src = '/js/footer.js';
+                document.body.appendChild(script);
+            })
+            .catch(err => console.error('Error loading footer:', err));
+    </script>
+
+    <script>
+        // Responsive items per view (1, 2, or 3 only)
+        function getItemsPerView() {
+            if (window.innerWidth < 600) return 1;
+            if (window.innerWidth < 900) return 2;
+            return 3;
+        }
+
+        function initializeCarousel(options) {
+            const track = document.querySelector(options.trackSelector);
+            const leftBtn = document.querySelector(options.leftBtnSelector);
+            const rightBtn = document.querySelector(options.rightBtnSelector);
+            let currentIndex = 0;
+            let itemsPerView = getItemsPerView();
+
+            function getItems() {
+                return Array.from(track.children);
+            }
+
+            function getGap() {
+                // Get the real gap from computed style
+                const style = window.getComputedStyle(track);
+                return parseInt(style.gap) || 0;
+            }
+
+            function updateCarousel() {
+                itemsPerView = getItemsPerView();
+                const items = getItems();
+                const totalItems = items.length;
+                if (currentIndex > totalItems - itemsPerView) {
+                    currentIndex = Math.max(0, totalItems - itemsPerView);
+                }
+                const itemWidth = items[0] ? items[0].getBoundingClientRect().width : 0;
+                const gap = getGap();
+                const offset = currentIndex * (itemWidth + gap);
+                track.style.transform = `translateX(-${offset}px)`;
+
+                // Update button states
+                leftBtn.style.opacity = currentIndex === 0 ? '0.5' : '1';
+                rightBtn.style.opacity = currentIndex >= totalItems - itemsPerView ? '0.5' : '1';
+                leftBtn.disabled = currentIndex === 0;
+                rightBtn.disabled = currentIndex >= totalItems - itemsPerView;
+            }
+
+            function moveCarousel(direction) {
+                const items = getItems();
+                const totalItems = items.length;
+                if (direction === 'left' && currentIndex > 0) {
+                    currentIndex = Math.max(0, currentIndex - itemsPerView);
+                    updateCarousel();
+                } else if (direction === 'right' && currentIndex < totalItems - itemsPerView) {
+                    currentIndex = Math.min(totalItems - itemsPerView, currentIndex + itemsPerView);
+                    updateCarousel();
+                }
+            }
+
+            leftBtn.onclick = () => moveCarousel('left');
+            rightBtn.onclick = () => moveCarousel('right');
+
+            // Touch support for mobile
+            let startX = 0;
+            let isDragging = false;
+
+            track.addEventListener('touchstart', e => {
+                startX = e.touches[0].clientX;
+                isDragging = true;
+            });
+
+            track.addEventListener('touchmove', e => {
+                if (!isDragging) return;
+                const currentX = e.touches[0].clientX;
+                const diff = startX - currentX;
+
+                if (Math.abs(diff) > 50) {
+                    moveCarousel(diff > 0 ? 'right' : 'left');
+                    isDragging = false;
+                }
+            });
+
+            track.addEventListener('touchend', () => {
+                isDragging = false;
+            });
+
+            // Handle window resize
+            let resizeTimer;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(updateCarousel, 250);
+            });
+
+            // Re-initialize when content changes (for dynamic fetch)
+            const observer = new MutationObserver(updateCarousel);
+            observer.observe(track, { childList: true });
+
+            // Initial setup
+            updateCarousel();
+        }
+
+        // Initialize both carousels when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize blogs carousel
+            initializeCarousel({
+                trackSelector: '.carousel-track',
+                leftBtnSelector: '.carousel-arrow.left:not(.events-arrow)',
+                rightBtnSelector: '.carousel-arrow.right:not(.events-arrow)'
+            });
+
+            // Initialize events carousel
+            initializeCarousel({
+                trackSelector: '.events-carousel-track',
+                leftBtnSelector: '.carousel-arrow.left.events-arrow',
+                rightBtnSelector: '.carousel-arrow.right.events-arrow'
+            });
+            
+            // Initialize categories carousel
+            if (document.querySelector('.categories-carousel-track')) {
+                initializeCarousel({
+                    trackSelector: '.categories-carousel-track',
+                    leftBtnSelector: '.categories-carousel-container .carousel-arrow.left',
+                    rightBtnSelector: '.categories-carousel-container .carousel-arrow.right'
+                });
+            }
+        });
+    </script>
+
+    <script>
+        const homepageBlogs = [
+            {
+                date: 'March 18, 2025',
+                title: 'How modern oscilloscopes are reshaping signal integrity',
+                body: 'From multi-GHz bandwidth to AI-assisted triggering — a look at the biggest leaps in benchtop instrumentation.',
+                image: '/assets/image49.png'
+            },
+            {
+                date: 'February 27, 2025',
+                title: '5G deployment: the RF testing challenges no one talks about',
+                body: 'As mmWave rollouts scale, validation methodologies need to evolve. Our engineers share lessons from the field.',
+                image: '/public/CATR_Chamber.jpg'
+            },
+            {
+                date: 'January 14, 2025',
+                title: 'Inside semiconductor wafer probing: precision at sub-micron scale',
+                body: 'A practical guide to selecting probe stations, calibration kits, and software for modern fab environments.',
+                image: '/public/Semiconductor.png'
+            },
+            {
+                date: 'December 06, 2024',
+                title: 'Antenna positioning systems built for repeatable validation',
+                body: 'Motion accuracy, angular stability, and fixture design all shape confidence in next-generation RF measurements.',
+                image: '/public/Multi_axis_antenna_positioner_i1.jpg'
+            }
+        ];
+
+        const carouselTrack = document.querySelector('.latest-articles .carousel-track');
+        if (carouselTrack) {
+            carouselTrack.innerHTML = '';
+            homepageBlogs.forEach(blog => {
+                const blogDiv = document.createElement('div');
+                blogDiv.className = 'carousel-item blog-carousel-item';
+                blogDiv.innerHTML = `
+                <article class="blog-card" onclick="window.location.href='/html/blogs.html'" style="cursor: pointer;">
+                    <img src="${blog.image}" alt="${blog.title}" class="blog-image">
+                    <div class="blog-content">
+                        <p class="blog-date">${blog.date}</p>
+                        <h3 class="blog-title">${blog.title}</h3>
+                        <p class="blog-body">${blog.body}</p>
+                        <a href="/html/blogs.html" class="read-more">Read More <span aria-hidden="true">&rarr;</span></a>
+                    </div>
+                </article>
+            `;
+                carouselTrack.appendChild(blogDiv);
+            });
+        }
+    </script>
+
+    <script>
+        const homepageEvents = [
+            {
+                tag: 'Event',
+                date: 'May 14, 2025',
+                location: 'Bengaluru',
+                title: 'Annual Test & Measurement Summit 2025',
+                body: 'Join us for a full day of keynotes, hands-on demos and networking with leading instrumentation experts.',
+                image: '/public/Reverberation-chamber-1024x683.jpg'
+            },
+            {
+                tag: 'Webinar',
+                date: 'April 22, 2025',
+                location: 'Online',
+                title: 'Mastering RF measurement up to 110 GHz',
+                body: 'Practical techniques, real-world case studies, and live Q&A with our senior application engineers.',
+                image: '/assets/event1.jpeg'
+            },
+            {
+                tag: 'Expo',
+                date: 'June 03, 2025',
+                location: 'New Delhi',
+                title: 'Defense Electronics Expo — Booth A12',
+                body: 'Visit our booth to explore the latest RF, microwave and software solutions for defense applications.',
+                image: '/public/EMI_EMC_Chamber.jpg'
+            },
+            {
+                tag: 'Workshop',
+                date: 'July 18, 2025',
+                location: 'Hyderabad',
+                title: 'Environmental testing for mission-critical systems',
+                body: 'A focused workshop on chambers, vibration, and validation workflows for aerospace and EV teams.',
+                image: '/public/VibrationChamber.jpg'
+            }
+        ];
+
+        const eventsTrack = document.querySelector('.events-carousel-track');
+        if (eventsTrack) {
+            eventsTrack.innerHTML = '';
+            homepageEvents.forEach(event => {
+                const eventDiv = document.createElement('div');
+                eventDiv.className = 'carousel-item event-carousel-item';
+                eventDiv.innerHTML = `
+                <article class="event-card" onclick="window.location.href='/html/events.html'" style="cursor: pointer;">
+                    <div class="event-image-wrap">
+                        <img src="${event.image}" alt="${event.title}" class="event-image">
+                        <span class="event-tag">${event.tag}</span>
+                    </div>
+                    <div class="event-content">
+                        <p class="event-date"><span aria-hidden="true">&#9633;</span> ${event.date} &middot; ${event.location}</p>
+                        <h3 class="event-title">${event.title}</h3>
+                        <p class="event-body">${event.body}</p>
+                        <a href="/html/events.html" class="read-more">Learn More <span aria-hidden="true">&rarr;</span></a>
+                    </div>
+                </article>
+            `;
+                eventsTrack.appendChild(eventDiv);
+            });
+        }
+    </script>
+
+    <script>
+        // Fetch testimonials and render them
+        Promise.resolve({ json: () => Promise.resolve({ success: false }) })
+            .then(res => res.json())
+            .then(result => {
+                if (!result.success) {
+                    console.error('Failed to load testimonials');
+                    return;
+                }
+                const testimonials = (result.data || []).slice(0, 3); // Show up to 3
+                const grid = document.querySelector('.testimonials-grid');
+                if (!grid) return;
+
+                if (testimonials.length === 0) {
+                    grid.innerHTML = '<p style="text-align: center; width: 100%; color: #666;">No testimonials available yet.</p>';
+                    return;
+                }
+
+                grid.innerHTML = testimonials.map(item => `
+            <div class="testimonial">
+                <div class="profile">
+                    <img src="${item.image || 'assets/id.png'}" alt="Client" class="profile-img" onerror="this.src='../assets/id.png'">
+                    <div class="profile-info">
+                        <h4>${item.name}</h4>
+                        <p>${item.title || ''}</p>
+                    </div>
+                </div>
+                <p class="testimonial-text">"${item.text}"</p>
+                <div class="rating">${'★'.repeat(item.rating)}${'☆'.repeat(5 - item.rating)}</div>
+            </div>
+        `).join('');
+            });
+    </script>
+
+    <script>
+        const homepageTestimonials = [
+            {
+                quote: '"Innovate Electronics has been a reliable partner for our RF research lab. Their technical expertise and after-sales support are simply outstanding."',
+                name: 'Dr. R. Subramanian',
+                title: 'Head of Research, IISc'
+            },
+            {
+                quote: '"From specification to commissioning, the team delivered exactly what was promised &mdash; on time, on budget. Highly recommended."',
+                name: 'Anita Verma',
+                title: 'Senior Engineer, ISRO'
+            },
+            {
+                quote: '"Their software portfolio transformed how our design teams collaborate. We finally have a unified workflow across simulation and validation."',
+                name: 'Karthik Iyer',
+                title: 'VP Engineering, Ascent Semiconductors'
+            }
+        ];
+
+        const testimonialsGrid = document.querySelector('.testimonials-grid');
+        if (testimonialsGrid) {
+            testimonialsGrid.innerHTML = homepageTestimonials.map(item => `
+            <article class="testimonial">
+                <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p class="testimonial-text">${item.quote}</p>
+                <div class="testimonial-divider"></div>
+                <div class="testimonial-author">
+                    <h4>${item.name}</h4>
+                    <p>${item.title}</p>
+                </div>
+                <span class="testimonial-quote-mark" aria-hidden="true">&quot;&quot;</span>
+            </article>
+        `).join('');
+        }
+    </script>
+
+</body>
+
+</html>

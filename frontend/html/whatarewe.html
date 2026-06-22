@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What Are We</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/page-hero.css">
+  <link rel="stylesheet" href="../css/productstyle.css">
+  <link rel="stylesheet" href="../css/whatarewe.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/chatbot.css">
+  <link rel="stylesheet" href="../css/headerIndex.css">
+</head>
+
+<body>
+  <div id="header-section"></div>
+  <div id="overlay"></div>
+  <script src="../js/header.js"></script>
+  <script src="../js/chatbot.js"></script>
+  <script>
+    // WhatsApp Button (left corner, all pages)
+    (function () {
+      if (!document.getElementById('whatsapp-btn')) {
+        var wa = document.createElement('div');
+        wa.id = 'whatsapp-btn';
+        wa.innerHTML = '<img src="../assets/whatsapp_icon.png" alt="WhatsApp">';
+        wa.title = 'Chat on WhatsApp';
+        wa.onclick = function () {
+          window.open('https://wa.me/918123155600', '_blank');
+        };
+        document.body.appendChild(wa);
+      }
+    })();
+  </script>
+  <script>
+    // Load the header component dynamically with correct path
+    (function () {
+      fetch('/html/header.html')
+        .then(response => {
+          if (!response.ok) throw new Error('Network response was not ok');
+          return response.text();
+        })
+        .then(data => {
+          if (data.includes('<!DOCTYPE html>') || data.includes('<html')) {
+            console.error('Error: Received full HTML page instead of header fragment');
+            return;
+          }
+          document.getElementById('header-section').innerHTML = data;
+          if (typeof setupHeaderMenu === 'function') setupHeaderMenu();
+        })
+        .catch(err => console.error('Error loading header:', err));
+    })();
+  </script>
+
+  <!-- Hero Section -->
+  <section class="hero page-hero page-hero-layout">
+    <div class="hero-content page-hero__content">
+      <div class="hero-text page-hero__text">
+        <h1>What Are We</h1>
+        <p>With over 18 years of expertise, Innovate Electronics specializes in RF and microwave components, testing, and measurement solutions. We deliver reliable products and technical support tailored to industry needs. Our experience helps us provide accurate, high-quality solutions for complex electronic applications. We are committed to innovation, precision, and long-term customer satisfaction.</p>
+      </div>
+      <div class="hero-image-container page-hero__image">
+        <img src="/assets/what-are-we-hero.png" alt="RF and microwave components, testing and measurement expertise">
+      </div>
+    </div>
+  </section>
+
+  <main class="content-section">
+    <section class="dna-highlights">
+      <ul>
+        <li><strong>Innovate Electronics</strong> is a global supplier of high-quality RF and microwave components,
+          serving diverse industries in numerous countries.</li>
+        <li><strong>Innovate Electronics</strong> is a trusted provider of advanced test and measurement solutions,
+          specializing in Anechoic, Semi-Anechoic, and Environmental Chambers. We partner with leading global
+          manufacturers to deliver world-class testing technologies to the Indian market.</li>
+      </ul>
+    </section>
+
+    <section class="core-values">
+      <h2 class="section-heading">Our Core Values</h2>
+      <div class="values-grid">
+        <div class="value-card">
+          <h3>Innovation</h3>
+          <p>We are committed to what we do – that’s why our work gives us satisfaction and has an impact on our lives.
+          </p>
+        </div>
+        <div class="value-card">
+          <h3>Improve</h3>
+          <p>With the company’s best interest at heart, we encourage each other to try new ways and learn from our
+            mistakes.</p>
+        </div>
+        <div class="value-card">
+          <h3>Responsibility</h3>
+          <p>By taking ownership, we tackle problems and work hard to find the best solutions.</p>
+        </div>
+        <div class="value-card">
+          <h3>Family</h3>
+          <p>We work together as a family by communicating with each other honestly and openly.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-section"></div>
+
+  <!-- Chatbot widget script included above -->
+
+  <script>
+    // Load the footer component dynamically with correct path
+    (function () {
+      fetch('/html/footer.html')
+        .then(response => {
+          if (!response.ok) throw new Error('Network response was not ok');
+          return response.text();
+        })
+        .then(data => {
+          if (data.includes('<!DOCTYPE html>') || data.includes('<html')) {
+            console.error('Error: Received full HTML page instead of footer fragment');
+            return;
+          }
+          document.getElementById('footer-section').innerHTML = data;
+        })
+        .catch(err => console.error('Error loading footer:', err));
+    })();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,14 @@
+[
+  {
+    "_id": "696961c74087c3ee17f82719",
+    "username": "admin",
+    "email": "admin@example.com",
+    "password": "$2b$12$jb9OSPztHjlzoUVhTtNb3e7pmUtQA5WmKjku87iMSHOqyQIFNTMPe",
+    "role": "super_admin",
+    "isActive": true,
+    "createdAt": "2026-01-15T21:53:11.347Z",
+    "updatedAt": "2026-04-23T14:42:16.780Z",
+    "__v": 0,
+    "lastLogin": "2026-04-23T14:42:16.779Z"
+  }
+]

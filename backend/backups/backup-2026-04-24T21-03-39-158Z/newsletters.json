@@ -1,0 +1,16 @@
+[
+  {
+    "_id": "6964e497c7229a094a9a8638",
+    "subject": "February Insider: New Product Line Launch",
+    "htmlBody": "<h1>Exciting News!</h1>\r\n<p>We are thrilled to announce our new line of <strong>Waveguide Components</strong>.</p>\r\n<p>These new components offer superior performance in extreme conditions, rated up to 110 GHz.</p>\r\n<ul>\r\n  <li>Low Insertion Loss</li>\r\n  <li>High Durability</li>\r\n  <li>Custom Form Factors</li>\r\n</ul>\r\n<hr>\r\n<p><em>Visit our products page to learn more.</em></p>",
+    "status": "published",
+    "audience": "all-subscribers",
+    "recipients": [],
+    "sentBy": null,
+    "imageData": "",
+    "featuredImage": "/public/uploads/images/featuredImage-1768219799805-85235462.webp",
+    "createdAt": "2026-01-12T12:09:59.811Z",
+    "updatedAt": "2026-01-12T12:09:59.811Z",
+    "__v": 0
+  }
+]

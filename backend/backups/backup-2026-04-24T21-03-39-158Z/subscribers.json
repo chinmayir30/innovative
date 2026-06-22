@@ -1,0 +1,70 @@
+[
+  {
+    "_id": "68d055798b916d122daa0ff2",
+    "email": "parthpatyl@gmail.com",
+    "preferences": {
+      "categories": [
+        "electronics",
+        "tech-news"
+      ],
+      "frequency": "monthly"
+    },
+    "isActive": true,
+    "unsubscribeToken": "279475922a4a16b93f9e2caa329ca9d3e11ec80176cb1d12d3ac4efd38a5f61e",
+    "subscribedAt": "2025-09-21T19:43:53.167Z",
+    "createdAt": "2025-09-21T19:43:53.167Z",
+    "updatedAt": "2025-09-21T19:43:53.167Z",
+    "__v": 0
+  },
+  {
+    "_id": "693ff1c565d663262c34a194",
+    "email": "pcmyfe@gmail.com",
+    "preferences": {
+      "categories": [
+        "electronics",
+        "tech-news"
+      ],
+      "frequency": "monthly"
+    },
+    "isActive": true,
+    "unsubscribeToken": "d23fc8ee518bdef686449b6b3d735c528b32502b9e0eb55642b5564601da790d",
+    "subscribedAt": "2025-12-15T11:32:21.270Z",
+    "createdAt": "2025-12-15T11:32:21.273Z",
+    "updatedAt": "2025-12-15T11:32:21.273Z",
+    "__v": 0
+  },
+  {
+    "_id": "6963c1388cb9d403772b5908",
+    "email": "prth@hotmail.com",
+    "preferences": {
+      "categories": [
+        "electronics",
+        "tech-news"
+      ],
+      "frequency": "monthly"
+    },
+    "isActive": true,
+    "unsubscribeToken": "e959454416cbaab60b9de026e26e5a9a34813e02ff095bc0c8b3262ed7ad99bc",
+    "subscribedAt": "2026-01-11T15:26:48.485Z",
+    "createdAt": "2026-01-11T15:26:48.489Z",
+    "updatedAt": "2026-01-11T15:26:48.489Z",
+    "__v": 0
+  },
+  {
+    "_id": "69714e6e1a71914b9251a993",
+    "email": "swad@gvdc.com",
+    "preferences": {
+      "categories": [
+        "electronics",
+        "tech-news"
+      ],
+      "frequency": "monthly"
+    },
+    "isActive": true,
+    "unsubscribeToken": "d9be8a182241a3d771214802faec4b3180309682491714f53533178608e3a00c",
+    "subscribedAt": "2026-01-21T22:08:46.691Z",
+    "createdAt": "2026-01-21T22:08:46.694Z",
+    "updatedAt": "2026-01-21T22:08:46.694Z",
+    "__v": 0
+  }
+]

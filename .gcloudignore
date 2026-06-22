@@ -1,0 +1,16 @@
+.git
+.gitignore
+node_modules
+backend/node_modules
+frontend/node_modules
+backups
+*.log
+*.zip
+docs/*.tmp
+frontend/public/**
+frontend/public/uploads/images/*
+frontend/public/uploads/pdfs/*
+frontend/public/**/*.pdf
+frontend/public/**/*.pptx
+frontend/public/**/*.doc
+frontend/public/**/*.docx

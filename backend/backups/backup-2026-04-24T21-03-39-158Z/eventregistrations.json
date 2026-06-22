@@ -1,0 +1,658 @@
+[
+  {
+    "_id": "68c038dace58b127f2dbde21",
+    "event_title": "FinalTest",
+    "full_name": "prth",
+    "email": "parthpatyl@gmail.com",
+    "phone": "9529395085",
+    "company": "nothing",
+    "designation": "nothing",
+    "interests": [
+      "technical"
+    ],
+    "questions": "",
+    "createdAt": "2025-09-09T14:25:30.602Z",
+    "updatedAt": "2025-09-09T14:25:30.602Z",
+    "__v": 0
+  },
+  {
+    "_id": "68cffecd92238eda4e632a18",
+    "event_title": "FinalTest",
+    "full_name": "prth",
+    "email": "parthpatyl@gmail.com",
+    "phone": "9529395085",
+    "company": "nothing",
+    "designation": "nothing",
+    "interests": [
+      "technical",
+      "business"
+    ],
+    "questions": "NO",
+    "createdAt": "2025-09-21T13:34:05.029Z",
+    "updatedAt": "2025-09-21T13:34:05.029Z",
+    "__v": 0
+  },
+  {
+    "_id": "68d0002992238eda4e632b70",
+    "event_title": "FinalTest",
+    "full_name": "prth",
+    "email": "parthpatyl@gmail.com",
+    "phone": "9529395085",
+    "company": "nothing",
+    "designation": "",
+    "interests": [
+      "technical",
+      "business"
+    ],
+    "questions": "no",
+    "createdAt": "2025-09-21T13:39:53.690Z",
+    "updatedAt": "2025-09-21T13:39:53.690Z",
+    "__v": 0
+  },
+  {
+    "_id": "68d001bb92238eda4e632b76",
+    "event_title": "blog",
+    "full_name": "prth",
+    "email": "parthpatyl@gmail.com",
+    "phone": "9529395085",
+    "company": "nothing",
+    "designation": "nothing",
+    "interests": [
+      "technical"
+    ],
+    "questions": "No",
+    "createdAt": "2025-09-21T13:46:35.307Z",
+    "updatedAt": "2025-09-21T13:46:35.307Z",
+    "__v": 0
+  },
+  {
+    "_id": "68d02791af4cce5a7a3f1541",
+    "event_title": "FinalTest",
+    "full_name": "prth",
+    "email": "parthpatyl@gmail.com",
+    "phone": "9529395085",
+    "company": "nothing",
+    "designation": "",
+    "interests": [
+      "technical"
+    ],
+    "questions": "",
+    "createdAt": "2025-09-21T16:28:01.003Z",
+    "updatedAt": "2025-09-21T16:28:01.003Z",
+    "__v": 0
+  },
+  {
+    "_id": "68d02aca0ed4463ec54a035d",
+    "event_title": "blog",
+    "full_name": "prth",
+    "email": "parthpatyl@gmail.com",
+    "phone": "9529395085",
+    "company": "nothing",
+    "designation": "",
+    "interests": [
+      "technical"
+    ],
+    "questions": "ni",
+    "createdAt": "2025-09-21T16:41:46.544Z",
+    "updatedAt": "2025-09-21T16:41:46.544Z",
+    "__v": 0
+  },
+  {
+    "_id": "68d02ace0ed4463ec54a035f",
+    "event_title": "blog",
+    "full_name": "prth",
+    "email": "parthpatyl@gmail.com",
+    "phone": "9529395085",
+    "company": "nothing",
+    "designation": "",
+    "interests": [
+      "technical"
+    ],
+    "questions": "ni",
+    "createdAt": "2025-09-21T16:41:50.181Z",
+    "updatedAt": "2025-09-21T16:41:50.181Z",
+    "__v": 0
+  },
+  {
+    "_id": "68d02ad20ed4463ec54a0361",
+    "event_title": "blog",
+    "full_name": "prth",
+    "email": "parthpatyl@gmail.com",
+    "phone": "9529395085",
+    "company": "nothing",
+    "designation": "",
+    "interests": [
+      "technical"
+    ],
+    "questions": "ni",
+    "createdAt": "2025-09-21T16:41:54.469Z",
+    "updatedAt": "2025-09-21T16:41:54.469Z",
+    "__v": 0
+  },
+  {
+    "_id": "68d02b19d1db4dcf3c5d58da",
+    "event_title": "new",
+    "full_name": "prth",
+    "email": "parthpatyl@gmail.com",
+    "phone": "9529395085",
+    "company": "nothing",
+    "designation": "nothing",
+    "interests": [
+      "technical"
+    ],
+    "questions": "mo",
+    "createdAt": "2025-09-21T16:43:05.743Z",
+    "updatedAt": "2025-09-21T16:43:05.743Z",
+    "__v": 0
+  },
+  {
+    "_id": "68d61468f756093b957150cd",
+    "event_title": "blog",
+    "full_name": "Parth Patil",
+    "email": "parthpatyl@gmail.com",
+    "phone": "1234567890",
+    "company": "None",
+    "designation": "None",
+    "interests": [
+      "technical"
+    ],
+    "questions": "Is it on Zoom?",
+    "createdAt": "2025-09-26T04:19:52.359Z",
+    "updatedAt": "2025-09-26T04:19:52.359Z",
+    "__v": 0
+  },
+  {
+    "_id": "68d614cbf756093b957150d0",
+    "event_title": "blog",
+    "full_name": "Parth Patil",
+    "email": "parthpatyl@gmail.com",
+    "phone": "1234567890",
+    "company": "None",
+    "designation": "",
+    "interests": [
+      "technical"
+    ],
+    "questions": "Zoom?",
+    "createdAt": "2025-09-26T04:21:31.018Z",
+    "updatedAt": "2025-09-26T04:21:31.018Z",
+    "__v": 0
+  },
+  {
+    "_id": "68d6153f554675f4fe68812a",
+    "event_title": "blog",
+    "full_name": "Parth Patil",
+    "email": "parthpatyl@gmail.com",
+    "phone": "1234567890",
+    "company": "",
+    "designation": "",
+    "interests": [
+      "technical",
+      "business"
+    ],
+    "questions": "NO?\n",
+    "createdAt": "2025-09-26T04:23:27.008Z",
+    "updatedAt": "2025-09-26T04:23:27.008Z",
+    "__v": 0
+  },
+  {
+    "_id": "68d615c58df8f27f5055132b",
+    "event_title": "Test Event",
+    "full_name": "John Doe",
+    "email": "parthpatyl@gmail.com",
+    "phone": "1234567890",
+    "company": "Test Corp",
+    "designation": "Engineer",
+    "interests": [
+      "technical",
+      "business"
+    ],
+    "questions": "No questions",
+    "createdAt": "2025-09-26T04:25:41.845Z",
+    "updatedAt": "2025-09-26T04:25:41.845Z",
+    "__v": 0
+  },
+  {
+    "_id": "68d61777f0324a0e472b2dad",
+    "event_title": "Test Event",
+    "full_name": "John Doe",
+    "email": "parthpatyl@gmail.com",
+    "phone": "1234567890",
+    "company": "Test Corp",
+    "designation": "Engineer",
+    "interests": [
+      "technical",
+      "business"
+    ],
+    "questions": "No questions",
+    "createdAt": "2025-09-26T04:32:55.111Z",
+    "updatedAt": "2025-09-26T04:32:55.111Z",
+    "__v": 0
+  },
+  {
+    "_id": "68d7dae4d36a289bfc7e5b08",
+    "event_title": "blog",
+    "full_name": "Parth Patil",
+    "email": "parthpatyl@gmail.com",
+    "phone": "1234567890",
+    "company": "None",
+    "designation": "None",
+    "interests": [
+      "technical",
+      "business"
+    ],
+    "questions": "",
+    "createdAt": "2025-09-27T12:39:00.930Z",
+    "updatedAt": "2025-09-27T12:39:00.930Z",
+    "__v": 0
+  },
+  {
+    "_id": "68d7dd663b32fd70a8d33328",
+    "event_title": "blog",
+    "full_name": "Parth Patil",
+    "email": "parthpatyl@gmail.com",
+    "phone": "1234567890",
+    "company": "None",
+    "designation": "None",
+    "interests": [
+      "technical",
+      "business"
+    ],
+    "questions": "",
+    "createdAt": "2025-09-27T12:49:42.136Z",
+    "updatedAt": "2025-09-27T12:49:42.136Z",
+    "__v": 0
+  },
+  {
+    "_id": "68d7de103b32fd70a8d3332a",
+    "event_title": "blog",
+    "full_name": "Parth Patil",
+    "email": "parthpatyl@gmail.com",
+    "phone": "1234567890",
+    "company": "None",
+    "designation": "None",
+    "interests": [
+      "technical",
+      "business",
+      "networking"
+    ],
+    "questions": "",
+    "createdAt": "2025-09-27T12:52:32.306Z",
+    "updatedAt": "2025-09-27T12:52:32.306Z",
+    "__v": 0
+  },
+  {
+    "_id": "68d7de9cef828c463618ac0c",
+    "event_title": "blog",
+    "full_name": "Parth Patil",
+    "email": "parthpatyl@gmail.com",
+    "phone": "1234567890",
+    "company": "None",
+    "designation": "None",
+    "interests": [
+      "technical",
+      "business"
+    ],
+    "questions": "No\n",
+    "createdAt": "2025-09-27T12:54:52.143Z",
+    "updatedAt": "2025-09-27T12:54:52.143Z",
+    "__v": 0
+  },
+  {
+    "_id": "68d7dfcabb9842f5fb699c88",
+    "event_title": "blog",
+    "full_name": "Parth Patil",
+    "email": "uxmceaseqjgkxbiwdi@fxavaj.com",
+    "phone": "1234567890",
+    "company": "None",
+    "designation": "None",
+    "interests": [
+      "technical",
+      "business"
+    ],
+    "questions": "NO",
+    "createdAt": "2025-09-27T12:59:54.731Z",
+    "updatedAt": "2025-09-27T12:59:54.731Z",
+    "__v": 0
+  },
+  {
+    "_id": "68d7dfccbb9842f5fb699c8a",
+    "event_title": "blog",
+    "full_name": "Parth Patil",
+    "email": "uxmceaseqjgkxbiwdi@fxavaj.com",
+    "phone": "1234567890",
+    "company": "None",
+    "designation": "None",
+    "interests": [
+      "technical",
+      "business"
+    ],
+    "questions": "NO",
+    "createdAt": "2025-09-27T12:59:56.838Z",
+    "updatedAt": "2025-09-27T12:59:56.838Z",
+    "__v": 0
+  },
+  {
+    "_id": "68d7dfcdbb9842f5fb699c8c",
+    "event_title": "blog",
+    "full_name": "Parth Patil",
+    "email": "uxmceaseqjgkxbiwdi@fxavaj.com",
+    "phone": "1234567890",
+    "company": "None",
+    "designation": "None",
+    "interests": [
+      "technical",
+      "business"
+    ],
+    "questions": "NO",
+    "createdAt": "2025-09-27T12:59:57.373Z",
+    "updatedAt": "2025-09-27T12:59:57.373Z",
+    "__v": 0
+  },
+  {
+    "_id": "68d7dfcdbb9842f5fb699c8e",
+    "event_title": "blog",
+    "full_name": "Parth Patil",
+    "email": "uxmceaseqjgkxbiwdi@fxavaj.com",
+    "phone": "1234567890",
+    "company": "None",
+    "designation": "None",
+    "interests": [
+      "technical",
+      "business"
+    ],
+    "questions": "NO",
+    "createdAt": "2025-09-27T12:59:57.684Z",
+    "updatedAt": "2025-09-27T12:59:57.684Z",
+    "__v": 0
+  },
+  {
+    "_id": "68d7e0fc6602082f8e7ab645",
+    "event_title": "blog",
+    "full_name": "Parth Patil",
+    "email": "parthpatyl@gmail.com",
+    "phone": "1234567890",
+    "company": "None",
+    "designation": "None",
+    "interests": [
+      "technical",
+      "business",
+      "networking"
+    ],
+    "questions": "Zoom or Discord?",
+    "createdAt": "2025-09-27T13:05:00.561Z",
+    "updatedAt": "2025-09-27T13:05:00.561Z",
+    "__v": 0
+  },
+  {
+    "_id": "68d7e38bf8547d90b8d70ad8",
+    "event_title": "blog",
+    "full_name": "Parth Patil",
+    "email": "parthpatyl@gmail.com",
+    "phone": "1234567890",
+    "company": "None",
+    "designation": "None",
+    "interests": [
+      "technical",
+      "business",
+      "networking"
+    ],
+    "questions": "",
+    "createdAt": "2025-09-27T13:15:55.211Z",
+    "updatedAt": "2025-09-27T13:15:55.211Z",
+    "__v": 0
+  },
+  {
+    "_id": "68d7e48c343e7d2c55f6cb6f",
+    "event_title": "FinalTest",
+    "full_name": "Parth Patil",
+    "email": "ddjcrndqjlcnvavqty@nesopf.com",
+    "phone": "1234567890",
+    "company": "None",
+    "designation": "None",
+    "interests": [
+      "technical",
+      "business"
+    ],
+    "questions": "",
+    "createdAt": "2025-09-27T13:20:12.116Z",
+    "updatedAt": "2025-09-27T13:20:12.116Z",
+    "__v": 0
+  },
+  {
+    "_id": "68d7e4a6343e7d2c55f6cb71",
+    "event_title": "FinalTest",
+    "full_name": "Parth Patil",
+    "email": "parthpatyl@gmail.com",
+    "phone": "1234567890",
+    "company": "None",
+    "designation": "None",
+    "interests": [
+      "technical",
+      "business"
+    ],
+    "questions": "",
+    "createdAt": "2025-09-27T13:20:38.876Z",
+    "updatedAt": "2025-09-27T13:20:38.876Z",
+    "__v": 0
+  },
+  {
+    "_id": "68d7e6bace5b29a250bb72b9",
+    "event_title": "blog",
+    "full_name": "Parth Patil",
+    "email": "parthpatyl@gmail.com",
+    "phone": "1234567890",
+    "company": "None",
+    "designation": "None",
+    "interests": [
+      "technical",
+      "business",
+      "networking"
+    ],
+    "questions": "NO\nxsxeds\nsxdsefrvdg",
+    "createdAt": "2025-09-27T13:29:30.446Z",
+    "updatedAt": "2025-09-27T13:29:30.446Z",
+    "__v": 0
+  },
+  {
+    "_id": "68d7e79a3618baa4d53b0ed3",
+    "event_title": "blog",
+    "full_name": "Parth Patil",
+    "email": "parthpatyl@gmail.com",
+    "phone": "1234567890",
+    "company": "None",
+    "designation": "None",
+    "interests": [
+      "technical",
+      "business",
+      "networking"
+    ],
+    "questions": "NO1xs@13",
+    "createdAt": "2025-09-27T13:33:14.211Z",
+    "updatedAt": "2025-09-27T13:33:14.211Z",
+    "__v": 0
+  },
+  {
+    "_id": "68d7e9a3b24d5cf8721342c5",
+    "event_title": "blog",
+    "full_name": "Parth Patil",
+    "email": "parthpatyl@gmail.com",
+    "phone": "1234567890",
+    "company": "None",
+    "designation": "None",
+    "interests": [
+      "technical",
+      "business",
+      "networking"
+    ],
+    "questions": "No",
+    "createdAt": "2025-09-27T13:41:55.524Z",
+    "updatedAt": "2025-09-27T13:41:55.524Z",
+    "__v": 0
+  },
+  {
+    "_id": "68d7e9a5b24d5cf8721342c7",
+    "event_title": "blog",
+    "full_name": "Parth Patil",
+    "email": "parthpatyl@gmail.com",
+    "phone": "1234567890",
+    "company": "None",
+    "designation": "None",
+    "interests": [
+      "technical",
+      "business",
+      "networking"
+    ],
+    "questions": "No",
+    "createdAt": "2025-09-27T13:41:57.288Z",
+    "updatedAt": "2025-09-27T13:41:57.288Z",
+    "__v": 0
+  },
+  {
+    "_id": "68d93a503e04b22f63c76054",
+    "event_title": "blog",
+    "full_name": "Parth Nilamkumar Patil",
+    "email": "parthpatyl@gmail.com",
+    "phone": "9529395085",
+    "company": "Self",
+    "designation": "",
+    "interests": [
+      "technical",
+      "business"
+    ],
+    "questions": "No",
+    "createdAt": "2025-09-28T13:38:24.589Z",
+    "updatedAt": "2025-09-28T13:38:24.589Z",
+    "__v": 0
+  },
+  {
+    "_id": "68da97010cc8bb325ee56678",
+    "event_title": "wds",
+    "full_name": "Parth Patil",
+    "email": "parthpatyl@gmail.com",
+    "phone": "1234567890",
+    "company": "None",
+    "designation": "None",
+    "interests": [
+      "technical",
+      "business"
+    ],
+    "questions": "No",
+    "createdAt": "2025-09-29T14:26:09.423Z",
+    "updatedAt": "2025-09-29T14:26:09.423Z",
+    "__v": 0
+  },
+  {
+    "_id": "68ff78e030902365120146d5",
+    "event_title": "new",
+    "full_name": "ayush",
+    "email": "parthpatyl@gmail.com",
+    "phone": "1234567890",
+    "company": "deepa.m8900@gmail.com",
+    "designation": "dev",
+    "interests": [
+      "technical",
+      "networking"
+    ],
+    "questions": "",
+    "createdAt": "2025-10-27T13:51:28.356Z",
+    "updatedAt": "2025-10-27T13:51:28.356Z",
+    "__v": 0
+  },
+  {
+    "_id": "68ff78f430902365120146d7",
+    "event_title": "new",
+    "full_name": "ayush",
+    "email": "deepa.m8900@gmail.com",
+    "phone": "1234567890",
+    "company": "ie",
+    "designation": "dev",
+    "interests": [
+      "technical",
+      "networking"
+    ],
+    "questions": "No questions",
+    "createdAt": "2025-10-27T13:51:48.920Z",
+    "updatedAt": "2025-10-27T13:51:48.920Z",
+    "__v": 0
+  },
+  {
+    "_id": "6963c1ec8cb9d403772b5928",
+    "event_title": "Global Electronics Expo 2025",
+    "full_name": "Parth Patil",
+    "email": "parthpatyl@gmail.com",
+    "phone": "9551851555",
+    "company": "None",
+    "designation": "None",
+    "interests": [
+      "technical"
+    ],
+    "questions": "NO",
+    "createdAt": "2026-01-11T15:29:48.189Z",
+    "updatedAt": "2026-01-11T15:29:48.189Z",
+    "__v": 0
+  },
+  {
+    "_id": "6963c34c8cb9d403772b5956",
+    "event_title": "Global Electronics Expo 2025",
+    "full_name": "Parth Patil",
+    "email": "parthpatyl@gmail.com",
+    "phone": "9551851555",
+    "company": "None",
+    "designation": "",
+    "interests": [
+      "technical"
+    ],
+    "questions": "no",
+    "createdAt": "2026-01-11T15:35:40.468Z",
+    "updatedAt": "2026-01-11T15:35:40.468Z",
+    "__v": 0
+  },
+  {
+    "_id": "6964e45bc7229a094a9a8630",
+    "event_title": "Global Electronics Expo 2025",
+    "full_name": "Parth Patil",
+    "email": "parthpatyl@gmail.com",
+    "phone": "9551851555",
+    "company": "None",
+    "designation": "",
+    "interests": [
+      "technical"
+    ],
+    "questions": "No",
+    "createdAt": "2026-01-12T12:08:59.267Z",
+    "updatedAt": "2026-01-12T12:08:59.267Z",
+    "__v": 0
+  },
+  {
+    "_id": "6971489a426220d94ae7440f",
+    "event_title": "Global Electronics Expo 2025",
+    "full_name": "Parth Patil",
+    "email": "parthpatyl@gmail.com",
+    "phone": "9551851555",
+    "company": "None",
+    "designation": "scd",
+    "interests": [
+      "technical"
+    ],
+    "questions": "",
+    "createdAt": "2026-01-21T21:43:54.957Z",
+    "updatedAt": "2026-01-21T21:43:54.957Z",
+    "__v": 0
+  },
+  {
+    "_id": "69714f021a71914b9251a9b4",
+    "event_title": "Global Electronics Expo 2025",
+    "full_name": "Parth Patil",
+    "email": "parthpatyl@gmail.com",
+    "phone": "9551851555",
+    "company": "None",
+    "designation": "scd",
+    "interests": [
+      "technical"
+    ],
+    "questions": "",
+    "createdAt": "2026-01-21T22:11:14.857Z",
+    "updatedAt": "2026-01-21T22:11:14.857Z",
+    "__v": 0
+  }
+]

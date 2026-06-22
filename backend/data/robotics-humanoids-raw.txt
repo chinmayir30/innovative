@@ -1,0 +1,233 @@
+Robotics & Humanoids
+Robotics enables precision manufacturing, assembly, inspection, and automation for aerospace applications. Humanoids enhance these capabilities through intelligent human-like operations in mission-critical environments, improving efficiency, safety, and productivity.
+DOGY – Autonomous Quadruped Robot
+Description
+DOGY is an advanced autonomous quadruped robot engineered for heavy-duty logistics, inspection, surveillance, and rescue operations. Designed for challenging environments, it combines intelligent navigation, robust mobility, and modular payload capability. Its rugged architecture enables reliable indoor and outdoor operation.
+Features
+✓ Payload capacity up to 160 kg for heavy-duty applications✓ Autonomous navigation with obstacle avoidance and dynamic path planning✓ Modular battery architecture with fast charging capability✓ Multi-sensor perception using LiDAR, cameras, and advanced localization
+Applications
+• Defense logistics and supply transport• Industrial inspection and monitoring• Disaster response and rescue missions• Surveillance and perimeter security• Remote terrain material transportation
+Specifications
+Parameter
+Specification
+Payload Capacity (Max Static)
+160 kg
+Recommended Continuous Payload
+120 kg
+Robot Weight
+120–180 kg
+Dimensions (L×W×H)
+Approx. 1.2 × 0.7 × 0.9 m
+Ground Clearance
+0.20–0.30 m Adjustable
+Maximum Speed
+6 km/h
+Operational Speed Under Load
+3–4 km/h
+Range
+6–8 km
+Battery
+72–96V Li-ion Modular Packs
+Battery Capacity
+5–15 kWh
+Charging Time
+60–120 minutes
+Mobility System
+12–18 Brushless Servo Actuators
+Terrain Capability
+Slopes up to 30°
+Sensors
+LiDAR, Cameras, IMU, Ultrasonic
+Navigation
+Autonomous + Teleoperation
+Communication
+WiFi 6, LTE/5G Optional
+Operating Temperature
+−20°C to +50°C
+Protection Rating
+IP54 Upgradeable
+VIHR – Humanoid Robot
+Description
+VIHR is an intelligent humanoid robot designed for collaborative assistance, smart interaction, and AI-driven automation. Built with adaptive learning capabilities and cloud connectivity, VIHR enhances productivity across residential, commercial, and enterprise environments.
+Features
+✓ AI-powered learning and cognitive interaction✓ Cloud connectivity with remote monitoring capability✓ Smart ecosystem integration with connected devices✓ Natural human interaction with adaptive intelligence
+Applications
+• Smart residential assistance• Corporate reception and workplace support• Educational institutions and training centers• Customer interaction and service automation• Collaborative office environments
+Specifications
+Parameter
+Specification
+Robot Type
+Humanoid AI Robot
+Height
+5.85 ft
+Payload Capacity
+3.5 kg
+Intelligence
+AI-based Cognitive Learning
+Connectivity
+Cloud Enabled
+Device Integration
+Smart Ecosystem Compatible
+Interaction
+Human Collaboration & Assistance
+Remote Access
+Supported
+Applications
+Residential & Enterprise
+Tavio – Industrial Autonomous Mobile Robot (AMR)
+Description
+Tavio is an industrial-grade autonomous mobile robot developed for warehouses, factories, and logistics operations. It combines heavy payload handling, intelligent navigation, and scalable automation to streamline industrial workflows.
+Features
+✓ Heavy payload carrying capacity up to 3000 kg✓ SLAM-based autonomous navigation with LiDAR sensing✓ Auto-docking intelligent charging system✓ Fleet management with cloud-based monitoring
+Applications
+• Warehouse automation• Factory material movement• Logistics and distribution centers• Manufacturing workflow optimization• Heavy goods transportation
+Specifications
+Parameter
+Specification
+Payload Capacity
+Up to 3000 kg
+Navigation
+SLAM Autonomous Navigation
+Obstacle Avoidance
+360° LiDAR
+Display
+7–10 inch Touchscreen
+Voice Interaction
+AI Voice Assistant
+Runtime
+8–10 Hours
+Charging
+Auto Docking
+Connectivity
+WiFi & IoT Enabled
+Control
+Mobile App / PC Control
+Safety Features
+Anti Collision, Emergency Stop
+Fleet Management
+Cloud Based
+Monitoring
+Real-Time
+Robotic Painting System
+Description
+Robotic Painting Systems provide automated high-precision coating solutions for industrial production environments. Designed for consistent quality, higher throughput, and reduced environmental impact, these systems deliver superior painting performance.
+Features
+✓ High-precision 6-axis robotic painting capability✓ Superior coating consistency with reduced overspray✓ Flexible mounting for various deployment scenarios✓ Environmentally optimized operation with reduced waste
+Applications
+• Automotive body painting• Aerospace component coating• Industrial machinery finishing• Furniture manufacturing• Consumer product finishing
+Specifications
+Parameter
+Specification
+Payload Capacity
+Up to 1000 kg
+Reach
+0.3–3.4 meters
+Robot Type
+6 Axis Painting Robot
+Repeatability
+±0.05 mm
+Mounting
+Floor / Inverted / Any Angle
+Productivity
+High Throughput
+Compliance
+RoHS & REACH
+Deployment
+Multi Orientation
+Coating Capability
+Precision High Uniformity
+Flunkey – Autonomous Service Robots
+Description
+Flunkey is an AI-powered service robot family designed for healthcare, hospitality, education, banking, and customer service applications. With autonomous navigation and intelligent interaction capabilities, Flunkey automates repetitive service tasks while improving operational efficiency.
+Features
+✓ AI-driven voice interaction and human engagement✓ Autonomous navigation with obstacle avoidance✓ Multi-industry variants for specialized applications✓ Remote monitoring with cloud connectivity
+Applications
+• Hospitals and healthcare facilities• Hotels and restaurants• Banking and financial services• Educational institutions• Customer engagement and public spaces
+Specifications
+Parameter
+Specification
+Robot Type
+AI Service Robot
+Display
+10.1 Inch Touchscreen
+Voice Interaction
+AI Powered
+Mobility
+Autonomous Navigation
+Battery Runtime
+10–12 Hours
+Charging
+Auto Docking
+Payload
+Small Objects, Trays, Documents
+Connectivity
+WiFi Enabled
+Monitoring
+Remote Control Supported
+Special Features
+Face Recognition, Multi-language Support
+Navigation Safety
+Obstacle Avoidance
+Intelligent Forklift
+Description
+The VISTAN F2000 is a high-capacity intelligent forklift engineered for automated material handling and precise indoor navigation. Combining heavy-duty performance with autonomous smart technologies like LiDAR and camera-based obstacle avoidance, it optimizes warehouse operations through real-time analytics, task scheduling, and remote cloud management.
+Features
+✓ High-Load Automation: Safely handles payloads up to 2000 kg with advanced electric steering and electromagnetic braking.
+✓ Multi-Sensor Navigation: Employs a comprehensive suite of 360° LiDARs, depth cameras, and RGB cameras for obstacle avoidance.
+✓ Dual-Mode Charging: Supports both manual charging and automatic docking for continuous 24/7 operation.
+✓ Cloud-Based Operations: Integrated with advanced software platforms for remote map editing, cross-space dispatching, and real-time visualization.
+Applications
+Warehouse automated material handling
+Precise indoor pallet transportation
+Cross-space industrial scheduling
+Campus-wide logistical fulfillment
+SPECIFICATIONS
+Parameter
+Specification
+Model
+VISTAN F2000
+Rated Load Capacity
+2000 kg
+Vehicle Weight
+370 kg (including battery)
+Dimensions (L × W)
+1645 mm × 850 mm (including safety edge)
+Fork Dimensions
+1150 mm / 170 mm / 60 mm
+Standard Fork Outer Distance
+680 mm (customizable to 600 mm, 540 mm, etc.)
+Maximum Travel Speed
+1.0 m/s (Full) / 1.5 m/s (Empty)
+Positioning Accuracy
+$\pm5\text{ mm} / \pm1^{\circ}$
+Navigation Mode
+Free / Track / Hybrid
+Operating Temperature
+-10°C to 65°C (Anti-UV, Anti-corrosion)
+Operating System
+Android 11 + Linux (Ubuntu)
+Core Hardware
+ARM® Quad-core Cortex-A76 + Quad-core Cortex-A55; 8GB RAM, 64GB eMMC
+Battery Runtime
+6–8 Hours (24/7 operation with automatic charging pile)
+Battery Specs
+48 V / 50 Ah (Weight: 55 kg)
+Intelligent AGV Charger (Charging Pile)
+Parameter
+Specification
+Input Voltage
+Single 220Vac ±20% (50/60Hz)
+Charging Output
+32–64 Vdc / 1–30 A
+Charging Power & Efficiency
+1.5 kW / ≥92% @220Vac
+Charging Interfaces
+Automatic (100A copper two-pole brush) & Manual (50A Anderson connector)
+HMI Display
+4.3-inch Touch Screen with LED status indicator lights
+Dimensions (H × W × D)
+370 mm × 292 mm × 395 mm
+Protection Rating
+IP20
+Safety Features
+Emergency Stop, Leakage Protection, Communication Interrupt Protection

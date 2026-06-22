@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/page-hero.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/subcategory.css">
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/chatbot.css">
+    <title>Products Page</title>
+</head>
+
+<body>
+    <!-- Header -->
+    <div id="header-section"></div>
+    <div id="overlay"></div>
+    <script src="../js/header.js"></script>
+    <script src="../js/chatbot.js"></script>
+    <script src="../js/config.js"></script>
+    <script>
+        // WhatsApp Button (left corner, all pages)
+        (function () {
+            if (!document.getElementById('whatsapp-btn')) {
+                var wa = document.createElement('div');
+                wa.id = 'whatsapp-btn';
+                wa.innerHTML = '<img src="../assets/whatsapp_icon.png" alt="WhatsApp">';
+                wa.title = 'Chat on WhatsApp';
+                wa.onclick = function () {
+                    window.open('https://wa.me/918123155600', '_blank');
+                };
+                document.body.appendChild(wa);
+            }
+        })();
+    </script>
+    <script>
+        // Load the header component dynamically with correct path
+        (function () {
+            fetch('/html/header.html')
+                .then(response => {
+                    if (!response.ok) throw new Error('Network response was not ok');
+                    return response.text();
+                })
+                .then(data => {
+                    if (data.includes('<!DOCTYPE html>') || data.includes('<html')) {
+                        console.error('Error: Received full HTML page instead of header fragment');
+                        return;
+                    }
+                    document.getElementById('header-section').innerHTML = data;
+                    if (typeof setupHeaderMenu === 'function') setupHeaderMenu();
+                })
+                .catch(err => console.error('Error loading header:', err));
+        })();
+    </script>
+
+    <!-- Hero Section -->
+    <section class="hero page-hero page-hero-layout">
+        <div class="hero-content page-hero__content">
+            <div class="hero-text page-hero__text">
+                <h1 id="category-title"></h1>
+                <p id="category-description"></p>
+            </div>
+            <div class="hero-image-container page-hero__image">
+                <img id="category-image" src="" alt="">
+            </div>
+        </div>
+    </section>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb" id="breadcrumb"></div>
+
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="intro-text">
+        </div>
+
+        <!-- Products Table -->
+        <table class="products-table">
+            <thead>
+                <tr>
+                    <th>IMAGE</th>
+                    <th>NAME</th>
+                </tr>
+            </thead>
+            <tbody id="products-tbody">
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Footer -->
+    <div id="footer-section"></div>
+
+    <script>
+        // Load the footer component dynamically with correct path
+        (function () {
+            fetch('/html/footer.html')
+                .then(response => {
+                    if (!response.ok) throw new Error('Network response was not ok');
+                    return response.text();
+                })
+                .then(data => {
+                    if (data.includes('<!DOCTYPE html>') || data.includes('<html')) {
+                        console.error('Error: Received full HTML page instead of footer fragment');
+                        return;
+                    }
+                    document.getElementById('footer-section').innerHTML = data;
+                })
+                .catch(err => console.error('Error loading footer:', err));
+        })();
+    </script>
+
+
+    <script>
+        async function populatePage() {
+            const params = new URLSearchParams(window.location.search);
+            const category = params.get('category');
+            const productName = params.get('productName'); // treated as subcategory
+
+            if (!category || !productName) {
+                document.getElementById('products-tbody').innerHTML = `
+                <tr><td colspan="6" style="text-align:center;color:red;padding:20px;">Category and product name must be provided in the URL.</td></tr>
+            `;
+                document.getElementById('category-title').textContent = "Invalid Page";
+                return;
+            }
+
+
+            const formattedCategory = category.toLowerCase().replace(/ & /g, 'and').replace(/\s+/g, '');
+            const endpoint = `${getApiUrl(API_CONFIG.ENDPOINTS.UNIFIED_PRODUCTS)}/${encodeURIComponent(formattedCategory)}/subcategory/${encodeURIComponent(productName)}`;
+            document.getElementById('products-tbody').innerHTML = `<tr><td colspan="6" style="text-align:center;padding:20px;">Loading products...</td></tr>`;
+
+            try {
+                const res = await fetch(endpoint);
+                if (!res.ok) throw new Error(`HTTP error: ${res.status}`);
+                const apiResponse = await res.json();
+
+                if (!apiResponse.success || !apiResponse.data) {
+                    throw new Error('Failed to load product data.');
+                }
+
+                // Extract subcategory metadata and products from the new API response structure
+                const { subcategory, products } = apiResponse.data;
+
+                // Update hero section with subcategory metadata from database
+                const subcategoryName = subcategory.name || productName;
+                const subcategoryDescription = subcategory.description || '';
+                const subcategoryImage = subcategory.image || '';
+
+                document.getElementById('category-title').textContent = normalizeText(subcategoryName);
+
+                const descEl = document.getElementById('category-description');
+                if (subcategoryDescription && subcategoryDescription.trim() !== '') {
+                    descEl.textContent = normalizeText(subcategoryDescription);
+                    descEl.style.display = 'block';
+                } else {
+                    descEl.textContent = '';
+                    descEl.style.display = 'none';
+                }
+
+                // Update hero image with subcategory image from database
+                const categoryImageElement = document.getElementById('category-image');
+                if (subcategoryImage) {
+                    const heroImageSrc = subcategoryImage.startsWith('http') || subcategoryImage.startsWith('/')
+                        ? subcategoryImage
+                        : `/public/${subcategoryImage}`;
+                    categoryImageElement.src = heroImageSrc;
+                } else {
+                    categoryImageElement.src = '/assets/image35.png';
+                }
+                categoryImageElement.alt = subcategoryName;
+
+                // Breadcrumb logic
+                const pathParam = params.get('path') || productName;
+                const pathParts = pathParam.split(',');
+                const breadcrumbContainer = document.getElementById('breadcrumb');
+                breadcrumbContainer.innerHTML = `<a href="/">Home</a> / `;
+
+                let currentPathAccumulator = [];
+                pathParts.forEach((part, index) => {
+                    currentPathAccumulator.push(part);
+                    if (index === pathParts.length - 1) {
+                        breadcrumbContainer.innerHTML += `<span>${normalizeText(part)}</span>`;
+                    } else {
+                        const pathString = encodeURIComponent(currentPathAccumulator.join(','));
+                        breadcrumbContainer.innerHTML += `<a href="subcategory.html?category=${encodeURIComponent(category)}&productName=${encodeURIComponent(part)}&path=${pathString}">${normalizeText(part)}</a> / `;
+                    }
+                });
+
+                if (products.length === 0) {
+                    document.getElementById('products-tbody').innerHTML = `
+                    <tr><td colspan="6" style="text-align:center;color:#666;padding:20px;">No products found for "${subcategoryName}".</td></tr>
+                `;
+                    return;
+                }
+
+                // Render the products in the table
+                const tbody = document.getElementById('products-tbody');
+                tbody.innerHTML = '';
+
+                products.forEach(product => {
+                    const tr = document.createElement('tr');
+                    tr.style.cursor = 'pointer';
+                    tr.innerHTML = `
+                        <td><img src="${product.imageUrl ? (product.imageUrl.startsWith('/') ? product.imageUrl : '/public/' + product.imageUrl) : '/public/placeholder-product.png'}" class="table-product-image" onerror="this.src='/public/placeholder-product.png';"></td>
+                        <td><span class="table-product-name">${normalizeText(product.name)}</span></td>
+                    `;
+
+                    // Determine if it's a container or a leaf
+                    const isContainer = product.products && Array.isArray(product.products) && product.products.length > 0;
+
+                    tr.onclick = () => {
+                        if (isContainer) {
+                            // Drill down: refresh subcategory page with new node
+                            const newPath = pathParam + ',' + product.name;
+                            window.location.href = `subcategory.html?category=${encodeURIComponent(category)}&productName=${encodeURIComponent(product.name)}&path=${encodeURIComponent(newPath)}`;
+                        } else {
+                            // Leaf node: go to product page
+                            window.location.href = `productpagemain.html?category=${encodeURIComponent(category)}&name=${encodeURIComponent(product.name)}`;
+                        }
+                    };
+                    tbody.appendChild(tr);
+                });
+
+            } catch (err) {
+                console.error('Fetch error:', err);
+                // If error, we might still want to ensure title is set if we have SEO data?
+                // Probably fine to leave as is, since error message shows in body.
+                document.getElementById('products-tbody').innerHTML = `
+        <tr><td colspan="6" style="text-align:center;color:red;padding:20px;">Error loading products: ${err.message}</td></tr>
+            `;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', populatePage);
+    </script>
+</body>
+
+</html>
